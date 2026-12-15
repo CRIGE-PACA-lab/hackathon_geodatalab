@@ -10,9 +10,9 @@ Trois planches cartographiques complètes :
 
 | Production | Lien |
 |---|---|
-| 🖼️ Localisation des zones à désimperméabiliser | [voir la carte](./Equipe%203/Localisation%20des%20zones%20à%20désimperméabilisé.png) |
-| 🖼️ Plan d'occupation du sol du site | [voir la carte](./Equipe%203/Plan%20de%20l%27occupation%20du%20sol%20du%20site%20Trotabs.png) |
-| 🖼️ Zone de sécurité (retrait vs mur de soutènement) | [voir la carte](./Equipe%203/Zone%20de%20sécurité%20-%20retrait%20par%20rapport%20au%20mur%20de%20soutenement.png) |
+| 🖼️ Localisation des zones à désimperméabiliser | [voir la carte](./Localisation%20des%20zones%20à%20désimperméabilisé.png) |
+| 🖼️ Plan d'occupation du sol du site | [voir la carte](./Plan%20de%20l%27occupation%20du%20sol%20du%20site%20Trotabs.png) |
+| 🖼️ Zone de sécurité (retrait vs mur de soutènement) | [voir la carte](./Zone%20de%20sécurité%20-%20retrait%20par%20rapport%20au%20mur%20de%20soutenement.png) |
 
 ---
 
