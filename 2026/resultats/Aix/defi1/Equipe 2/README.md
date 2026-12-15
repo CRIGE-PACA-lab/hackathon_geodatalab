@@ -23,11 +23,19 @@ Il présente :
 
 ## Contenu
 
-- `index.html`, `style.css`, `app.js` : le site.
-- `data/` : les cartes de risque (PNG en WGS 84), les communes, les carrés de 5 km et le tableau d'aide à la décision (CSV).
-- `img/` : les figures du modèle.
-- `lib/`, `fonts/` : Leaflet 1.9.4, Chart.js 4 et les polices Bricolage Grotesque et IBM Plex Sans, toutes sous licence libre.
+| Production | Lien |
+|---|---|
+| 🖱️ Site interactif complet | [ouvrir le site](./Equipe%202/index.html) |
+| 📖 Documentation du projet | [README de l'équipe](./Equipe%202/README.md) |
+| 🗂️ Données (cartes, communes, CSV) | [dossier data](./Equipe%202/data) |
+
 
 ## Équipe
 
 BOUKHARI Moundir, BENARBA Abdelbaki, DAHDOUH Haroun, ABID Sofia, TITI Achour Lyes, AISSANI Mylene, DIOUF Ndeye mama, BOKO Lucia.
+
+
+---
+
+[⬅️ Site d'Aix](../README.md) · [🏠 Accueil des résultats](../../README.md)
+
