@@ -1,0 +1,2284 @@
+{
+  "format": "catenivo-project",
+  "schemaVersion": 3,
+  "id": "project_2cc1006d-d7da-4561-8a81-51c5cac88aa7",
+  "title": "Sans titre",
+  "activeVersionId": "version_f7951979-6909-48a1-9413-105abe40ed80",
+  "versions": [
+    {
+      "id": "version_f7951979-6909-48a1-9413-105abe40ed80",
+      "name": "1.0",
+      "description": "",
+      "createdAt": "2026-12-01T10:01:16.889Z",
+      "modifiedAt": "2026-12-02T09:44:56.766Z",
+      "protected": false,
+      "origin": null,
+      "project": {
+        "format": "catenivo-project",
+        "schemaVersion": 2,
+        "title": "Sans titre",
+        "resources": [
+          {
+            "id": "resource_18aed1c9-cb19-46eb-85ff-22aea173131a",
+            "operator": "core.filesystem-reader",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "recursive": false,
+              "entryType": "files",
+              "pattern": "*",
+              "caseSensitive": false,
+              "includeHidden": false
+            },
+            "confirmed": true,
+            "enabled": true,
+            "datasets": [
+              {
+                "id": "dataset_ad369ebf-a16d-40c8-8b76-3d96dc068b95",
+                "format": "filesystem",
+                "container": "directory",
+                "location": "X:\\hackathon_data\\Hackathon\\meteo\\Modifie",
+                "layers": [
+                  {
+                    "id": "layer_5873e854-5072-49cd-979e-7e415d8d1124",
+                    "name": "entries",
+                    "confirmed": true,
+                    "enabled": true,
+                    "parameters": {
+                      "where": "",
+                      "crsOverride": ""
+                    },
+                    "schemaMode": "fixed",
+                    "schema": {
+                      "origin": "declared",
+                      "attributes": [
+                        {
+                          "name": "full_path",
+                          "type": "string",
+                          "namespace": "business"
+                        },
+                        {
+                          "name": "relative_path",
+                          "type": "string",
+                          "namespace": "business"
+                        },
+                        {
+                          "name": "name",
+                          "type": "string",
+                          "namespace": "business"
+                        },
+                        {
+                          "name": "stem",
+                          "type": "string",
+                          "namespace": "business"
+                        },
+                        {
+                          "name": "extension",
+                          "type": "string",
+                          "namespace": "business"
+                        },
+                        {
+                          "name": "parent_path",
+                          "type": "string",
+                          "namespace": "business"
+                        },
+                        {
+                          "name": "parent_name",
+                          "type": "string",
+                          "namespace": "business"
+                        },
+                        {
+                          "name": "entry_type",
+                          "type": "string",
+                          "namespace": "business"
+                        },
+                        {
+                          "name": "depth",
+                          "type": "int64",
+                          "namespace": "business"
+                        },
+                        {
+                          "name": "is_symlink",
+                          "type": "boolean",
+                          "namespace": "business"
+                        }
+                      ],
+                      "geometry": "none",
+                      "crs": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "resource_27196c1e-a348-4a60-899f-f023aa51bfde",
+            "operator": "core.csv-reader",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "delimiter": ";",
+              "encoding": "utf-8"
+            },
+            "confirmed": true,
+            "enabled": true,
+            "datasets": [
+              {
+                "id": "dataset_ff38bb84-c793-4171-a93b-710dcf0b4064",
+                "format": "csv",
+                "container": "file",
+                "location": "X:\\hackathon_data\\Hackathon\\meteo\\Modifie\\Q_24_latest-2025-2026_RR-T-Vent.csv",
+                "layers": [
+                  {
+                    "id": "layer_12ee66e3-4119-4158-a9ef-f8f161e2320e",
+                    "name": "Q_24_latest-2025-2026_RR-T-Vent",
+                    "confirmed": true,
+                    "enabled": true,
+                    "parameters": {
+                      "where": "",
+                      "crsOverride": ""
+                    },
+                    "schema": {
+                      "origin": "discovered",
+                      "attributes": [
+                        {
+                          "name": "NUM_POSTE",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "NOM_USUEL",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "LAT",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "LON",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "ALTI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "AAAAMMJJ",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "saison",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "RR",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QRR",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TN",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTN",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HTN",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHTN",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TX",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTX",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HTX",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHTX",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TM",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTM",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TNTXM",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTNTXM",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TAMPLI",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTAMPLI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TNSOL",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTNSOL",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TN50",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTN50",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DG",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDG",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FFM",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFFM",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FF2M",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QFF2M",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "FXY",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FXI",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QFXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "DXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QDXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "HXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QHXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "FXI3S",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DRR",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDRR",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "STATUS_FXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "STATUS_DXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        }
+                      ],
+                      "geometry": "none",
+                      "crs": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "resource_2fc6d415-36c9-4b45-8bc3-1f3a9e889688",
+            "operator": "core.shapefile-writer",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "encoding": "utf-8",
+              "spatialIndex": false,
+              "resizeFields": false
+            },
+            "confirmed": true,
+            "enabled": true,
+            "datasets": [
+              {
+                "id": "dataset_eae1cd02-c7db-4c76-ac7f-b55cafde8e97",
+                "format": "shapefile",
+                "container": "directory",
+                "location": "X:\\hackathon_data\\Hackathon\\meteo\\Modifie",
+                "layers": [
+                  {
+                    "id": "layer_04beffed-dcdb-4eeb-8049-ef2fdaa290f8",
+                    "name": "Climat1",
+                    "confirmed": false,
+                    "enabled": true,
+                    "parameters": {
+                      "writeMode": "create"
+                    },
+                    "schema": {
+                      "origin": "unknown",
+                      "attributes": [],
+                      "geometry": "unknown",
+                      "crs": ""
+                    },
+                    "schemaMode": "automatic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "resource_7e6c4245-a45d-4379-b2e0-d2a4c9238bfa",
+            "operator": "core.csv-reader",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "delimiter": ";",
+              "encoding": "utf-8"
+            },
+            "confirmed": true,
+            "enabled": true,
+            "datasets": [
+              {
+                "id": "dataset_02e23c28-9f39-4fd4-9d20-8cebb946e35d",
+                "format": "csv",
+                "container": "file",
+                "location": "X:\\hackathon_data\\Hackathon\\meteo\\Modifie\\Q_24_latest-2025-2026_RR-T-Vent_2.csv",
+                "layers": [
+                  {
+                    "id": "layer_59ce432f-8400-435d-9536-1cb0a549115c",
+                    "name": "Q_24_latest-2025-2026_RR-T-Vent_2",
+                    "confirmed": true,
+                    "enabled": true,
+                    "parameters": {
+                      "where": "",
+                      "crsOverride": ""
+                    },
+                    "schema": {
+                      "origin": "discovered",
+                      "attributes": [
+                        {
+                          "name": "NUM_POSTE,NOM_USUEL,LAT,LON,ALTI,AAAAMMJJ,SAISON,RR,QRR,TN,QTN,HTN,QHTN,TX,QTX,HTX,QHTX,TM,QTM,TNTXM,QTNTXM,TAMPLI,QTAMPLI,TNSOL,QTNSOL,TN50,QTN50,DG,QDG,FFM,QFFM,FF2M,QFF2M,FXY,QFXY,DXY,QDXY,HXY,QHXY,FXI,QFXI,DXI,QDXI,HXI,QHXI,FXI2,QFXI2,DXI2,QDXI2,HXI2,QHXI2,FXI3S,QFXI3S,DXI3S,QDXI3S,HXI3S,QHXI3S,DRR,QDRR,STATUS_FXI3S,STATUS_DXI3S",
+                          "namespace": "business",
+                          "type": "string"
+                        }
+                      ],
+                      "geometry": "none",
+                      "crs": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "resource_9d48f1e3-3be5-4748-887a-f34f796f19f3",
+            "operator": "core.csv-reader",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "delimiter": ";",
+              "encoding": "utf-8"
+            },
+            "confirmed": true,
+            "enabled": true,
+            "datasets": [
+              {
+                "id": "dataset_8322a99e-c44a-4331-8960-acaa241350da",
+                "format": "csv",
+                "container": "file",
+                "location": "X:\\hackathon_data\\Hackathon\\meteo\\Modifie\\Q_24_latest-2025-2026_RR-ent_2.csv",
+                "layers": [
+                  {
+                    "id": "layer_db470d8b-20ca-44e6-80ed-b6b1af8197da",
+                    "name": "Q_24_latest-2025-2026_RR-ent_2",
+                    "confirmed": true,
+                    "enabled": true,
+                    "parameters": {
+                      "where": "",
+                      "crsOverride": ""
+                    },
+                    "schema": {
+                      "origin": "declared",
+                      "attributes": [
+                        {
+                          "name": "NUM_POSTE",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "NOM_USUEL",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "LAT",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "LON",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "ALTI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "AAAAMMJJ",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "SAISON",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "RR",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QRR",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TN",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTN",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HTN",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHTN",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TX",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTX",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HTX",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHTX",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TM",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTM",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TNTXM",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTNTXM",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TAMPLI",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTAMPLI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TNSOL",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTNSOL",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TN50",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTN50",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DG",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDG",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FFM",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFFM",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FF2M",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QFF2M",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "FXY",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FXI",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QFXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "DXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QDXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "HXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QHXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "FXI3S",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DRR",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDRR",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "STATUS_FXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "STATUS_DXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        }
+                      ],
+                      "geometry": "none",
+                      "crs": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "resource_f49c6ab5-f98a-4645-9296-91d36e5989b0",
+            "operator": "core.csv-reader",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "delimiter": ";",
+              "encoding": "utf-8"
+            },
+            "confirmed": true,
+            "enabled": true,
+            "datasets": [
+              {
+                "id": "dataset_ba1cb794-5c64-44c4-9a95-780cf2828ad4",
+                "format": "csv",
+                "container": "file",
+                "location": "X:\\hackathon_data\\Hackathon\\meteo\\Modifie\\Q_24_latest-2025-2026_RR-T-Vent1.csv",
+                "layers": [
+                  {
+                    "id": "layer_af8308c1-1756-4d04-94e6-bdf3acbb4bab",
+                    "name": "Q_24_latest-2025-2026_RR-T-Vent1",
+                    "confirmed": true,
+                    "enabled": true,
+                    "parameters": {
+                      "where": "",
+                      "crsOverride": ""
+                    },
+                    "schema": {
+                      "origin": "discovered",
+                      "attributes": [
+                        {
+                          "name": "NUM_POSTE",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "NOM_USUEL",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "LAT",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "LON",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "ALTI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "AAAAMMJJ",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "saison",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "annee",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "RR",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QRR",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TN",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTN",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HTN",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHTN",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TX",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTX",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HTX",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHTX",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TM",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTM",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TNTXM",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTNTXM",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TAMPLI",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTAMPLI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TNSOL",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTNSOL",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "TN50",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QTN50",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DG",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDG",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FFM",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFFM",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FF2M",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QFF2M",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "FXY",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHXY",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FXI",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHXI",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "FXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QFXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "DXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QDXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "HXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "QHXI2",
+                          "namespace": "business",
+                          "type": "string"
+                        },
+                        {
+                          "name": "FXI3S",
+                          "namespace": "business",
+                          "type": "float64"
+                        },
+                        {
+                          "name": "QFXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "HXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QHXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "DRR",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "QDRR",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "STATUS_FXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        },
+                        {
+                          "name": "STATUS_DXI3S",
+                          "namespace": "business",
+                          "type": "int64"
+                        }
+                      ],
+                      "geometry": "none",
+                      "crs": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "resource_a7065449-6ca5-44b7-a472-228ce864ece8",
+            "operator": "core.csv-writer",
+            "operatorVersion": 1,
+            "title": "Erosivite",
+            "parameters": {
+              "encoding": "utf-8",
+              "delimiter": ";"
+            },
+            "confirmed": true,
+            "enabled": true,
+            "datasets": [
+              {
+                "id": "dataset_e62f34e5-9990-431a-b69d-0d7dca0c17a9",
+                "format": "csv",
+                "container": "directory",
+                "location": "X:\\hackathon_data\\Hackathon\\meteo\\Modifie",
+                "layers": [
+                  {
+                    "id": "layer_0ac8be6b-a27d-48d6-90b0-c742029451f5",
+                    "name": "Erosivite",
+                    "confirmed": true,
+                    "enabled": true,
+                    "parameters": {
+                      "writeMode": "replace"
+                    },
+                    "schema": {
+                      "origin": "unknown",
+                      "attributes": [],
+                      "geometry": "none",
+                      "crs": ""
+                    },
+                    "schemaMode": "automatic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "resource_79d31a2b-18ce-47e1-b1d7-7a4b929dad84",
+            "operator": "core.csv-writer",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "encoding": "utf-8",
+              "delimiter": ";"
+            },
+            "confirmed": true,
+            "enabled": true,
+            "datasets": [
+              {
+                "id": "dataset_aa391165-288b-4729-abe2-83a2e7249d47",
+                "format": "csv",
+                "container": "directory",
+                "location": "X:\\hackathon_data\\Hackathon\\meteo\\Modifie",
+                "layers": [
+                  {
+                    "id": "layer_600f1d69-9636-4f4c-a23b-83bef8885658",
+                    "name": "Erosivite_saisons",
+                    "confirmed": true,
+                    "enabled": true,
+                    "parameters": {
+                      "writeMode": "create"
+                    },
+                    "schema": {
+                      "origin": "unknown",
+                      "attributes": [],
+                      "geometry": "none",
+                      "crs": ""
+                    },
+                    "schemaMode": "automatic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "resource_86ed2630-df55-4c15-b5a6-e835723605fb",
+            "operator": "core.shapefile-writer",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "encoding": "utf-8",
+              "spatialIndex": false,
+              "resizeFields": false
+            },
+            "confirmed": true,
+            "enabled": true,
+            "datasets": [
+              {
+                "id": "dataset_e04b546e-cfdc-48c1-be3d-e8af6694b9af",
+                "format": "shapefile",
+                "container": "directory",
+                "location": "X:\\hackathon_data\\Hackathon\\meteo\\Modifie",
+                "layers": [
+                  {
+                    "id": "layer_4d225e72-4434-49b9-a9d5-877e2168c756",
+                    "name": "Station_pluvio",
+                    "confirmed": true,
+                    "enabled": true,
+                    "parameters": {
+                      "writeMode": "create"
+                    },
+                    "schema": {
+                      "origin": "unknown",
+                      "attributes": [],
+                      "geometry": "unknown",
+                      "crs": ""
+                    },
+                    "schemaMode": "automatic"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "node_92af228e-9b47-4f64-af5b-a3cb3ed64e78",
+            "operator": "core.keep-attributes",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "attributes": [
+                "NUM_POSTE",
+                "LAT",
+                "ALTI",
+                "RR",
+                "NOM_USUEL",
+                "LON",
+                "AAAAMMJJ",
+                "FFM",
+                "FXY",
+                "DXY",
+                "SAISON",
+                "annee",
+                "saison"
+              ]
+            },
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "output",
+                "labelKey": "ports.output",
+                "role": "data"
+              },
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "primaryOutput": "output",
+            "ui": {
+              "position": {
+                "x": -1070,
+                "y": -130
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "output",
+                  "rejected"
+                ]
+              },
+              "portSchemasExpanded": {
+                "inputs": [],
+                "outputs": []
+              }
+            }
+          },
+          {
+            "id": "node_6c2ef97f-6a5a-42c8-b603-b26d9cbfcb3e",
+            "operator": "core.point-from-coordinates",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "xField": "LON",
+              "yField": "LAT",
+              "zField": "",
+              "crs": "EPSG:4326"
+            },
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "output",
+                "labelKey": "ports.output",
+                "role": "data"
+              },
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "primaryOutput": "output",
+            "ui": {
+              "position": {
+                "x": -250,
+                "y": -120
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "output",
+                  "rejected"
+                ]
+              },
+              "portSchemasExpanded": {
+                "outputs": []
+              }
+            }
+          },
+          {
+            "id": "node_7e682279-c4a3-4272-8cab-a810e1eba6d2",
+            "operator": "core.reprojector",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "targetCrs": "EPSG:2154"
+            },
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "output",
+                "labelKey": "ports.output",
+                "role": "data"
+              },
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "primaryOutput": "output",
+            "ui": {
+              "position": {
+                "x": 10,
+                "y": -120
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "output",
+                  "rejected"
+                ]
+              }
+            }
+          },
+          {
+            "id": "node_427274d3-b570-4dea-bb76-a2c309bb51af",
+            "operator": "core.destination-layer",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {},
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "ui": {
+              "position": {
+                "x": 270,
+                "y": -100
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "rejected"
+                ]
+              },
+              "attributesExpanded": false,
+              "showSystemAttributes": false
+            },
+            "binding": {
+              "resourceId": "resource_2fc6d415-36c9-4b45-8bc3-1f3a9e889688",
+              "datasetId": "dataset_eae1cd02-c7db-4c76-ac7f-b55cafde8e97",
+              "layerId": "layer_04beffed-dcdb-4eeb-8049-ef2fdaa290f8"
+            }
+          },
+          {
+            "id": "node_c1f2d479-30dd-40ce-af38-0edaa65d0b99",
+            "operator": "core.aggregate",
+            "operatorVersion": 1,
+            "title": "AA",
+            "parameters": {
+              "collectAttributes": {
+                "enabled": false,
+                "attribute": "members",
+                "attributes": "selected",
+                "fields": [
+                  "NUM_POSTE",
+                  "NOM_USUEL",
+                  "LAT",
+                  "LON",
+                  "ALTI",
+                  "AAAAMMJJ",
+                  "RR",
+                  "FFM"
+                ],
+                "maxElements": 10000
+              },
+              "groupBy": [
+                "NUM_POSTE",
+                "LAT",
+                "LON",
+                "ALTI",
+                "annee",
+                "NOM_USUEL"
+              ],
+              "aggregates": [
+                {
+                  "operation": "sum",
+                  "source": "RR",
+                  "target": "sum_RR",
+                  "ignoreNulls": true
+                }
+              ]
+            },
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "output",
+                "labelKey": "ports.output",
+                "role": "data"
+              },
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "primaryOutput": "output",
+            "ui": {
+              "position": {
+                "x": -790,
+                "y": -120
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "output",
+                  "rejected"
+                ]
+              },
+              "portSchemasExpanded": {
+                "inputs": [],
+                "outputs": []
+              }
+            }
+          },
+          {
+            "id": "node_cdea1c0b-a4ab-4652-9233-48fafdc4629a",
+            "operator": "core.source-layer",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {},
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "output",
+                "labelKey": "ports.output",
+                "role": "data"
+              },
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryOutput": "output",
+            "ui": {
+              "position": {
+                "x": -1360,
+                "y": -130
+              },
+              "portOrder": {
+                "inputs": [],
+                "outputs": [
+                  "output",
+                  "rejected"
+                ]
+              },
+              "attributesExpanded": false,
+              "showSystemAttributes": false
+            },
+            "binding": {
+              "resourceId": "resource_f49c6ab5-f98a-4645-9296-91d36e5989b0",
+              "datasetId": "dataset_ba1cb794-5c64-44c4-9a95-780cf2828ad4",
+              "layerId": "layer_af8308c1-1756-4d04-94e6-bdf3acbb4bab"
+            }
+          },
+          {
+            "id": "node_06d64eb4-ae3f-4766-a506-5940741bdbda",
+            "operator": "core.value-builder",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "target": "Erosivite",
+              "value": {
+                "mode": "expression",
+                "result": "number",
+                "expression": "0.04830*${sum_RR}^(1.610)"
+              }
+            },
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "output",
+                "labelKey": "ports.output",
+                "role": "data"
+              },
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "primaryOutput": "output",
+            "ui": {
+              "position": {
+                "x": -520,
+                "y": -120
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "output",
+                  "rejected"
+                ]
+              },
+              "portSchemasExpanded": {
+                "inputs": [],
+                "outputs": []
+              }
+            }
+          },
+          {
+            "id": "node_f3d9bba6-21a8-46e1-b979-0a67ffaaf28d",
+            "operator": "core.destination-layer",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {},
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "ui": {
+              "position": {
+                "x": -180,
+                "y": 60
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "rejected"
+                ]
+              },
+              "attributesExpanded": false,
+              "showSystemAttributes": false
+            },
+            "binding": {
+              "resourceId": "resource_a7065449-6ca5-44b7-a472-228ce864ece8",
+              "datasetId": "dataset_e62f34e5-9990-431a-b69d-0d7dca0c17a9",
+              "layerId": "layer_0ac8be6b-a27d-48d6-90b0-c742029451f5"
+            }
+          },
+          {
+            "id": "node_ca1255df-9bd8-43a4-b7ff-bf5582f6d5c8",
+            "operator": "core.aggregate",
+            "operatorVersion": 1,
+            "title": "BB",
+            "parameters": {
+              "collectAttributes": {
+                "enabled": false,
+                "attribute": "members",
+                "attributes": "selected",
+                "fields": [
+                  "NUM_POSTE",
+                  "NOM_USUEL",
+                  "LAT",
+                  "LON",
+                  "ALTI",
+                  "AAAAMMJJ",
+                  "RR",
+                  "FFM"
+                ],
+                "maxElements": 10000
+              },
+              "groupBy": [
+                "NUM_POSTE",
+                "LAT",
+                "LON",
+                "ALTI",
+                "saison",
+                "NOM_USUEL"
+              ],
+              "aggregates": [
+                {
+                  "operation": "sum",
+                  "source": "RR",
+                  "target": "sum_RR",
+                  "ignoreNulls": true
+                }
+              ]
+            },
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "output",
+                "labelKey": "ports.output",
+                "role": "data"
+              },
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "primaryOutput": "output",
+            "ui": {
+              "position": {
+                "x": -800,
+                "y": 150
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "output",
+                  "rejected"
+                ]
+              },
+              "portSchemasExpanded": {
+                "inputs": [],
+                "outputs": []
+              }
+            }
+          },
+          {
+            "id": "node_42813b14-cec0-4810-9a8d-51309a4438fd",
+            "operator": "core.value-builder",
+            "operatorVersion": 1,
+            "title": "CC",
+            "parameters": {
+              "target": "Erosivite",
+              "value": {
+                "mode": "expression",
+                "result": "number",
+                "expression": "0.07397*${sum_RR}^(1.847)"
+              }
+            },
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "output",
+                "labelKey": "ports.output",
+                "role": "data"
+              },
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "primaryOutput": "output",
+            "ui": {
+              "position": {
+                "x": -520,
+                "y": 150
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "output",
+                  "rejected"
+                ]
+              },
+              "portSchemasExpanded": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "output"
+                ]
+              }
+            }
+          },
+          {
+            "id": "node_3be035c2-1677-4315-9db5-161bfb39ae6f",
+            "operator": "core.destination-layer",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {},
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "ui": {
+              "position": {
+                "x": -230,
+                "y": 260
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "rejected"
+                ]
+              },
+              "attributesExpanded": false,
+              "showSystemAttributes": false
+            },
+            "binding": {
+              "resourceId": "resource_79d31a2b-18ce-47e1-b1d7-7a4b929dad84",
+              "datasetId": "dataset_aa391165-288b-4729-abe2-83a2e7249d47",
+              "layerId": "layer_600f1d69-9636-4f4c-a23b-83bef8885658"
+            }
+          },
+          {
+            "id": "node_81c52c79-8e43-4908-87d2-1f5fc86c7de4",
+            "operator": "core.destination-layer",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {},
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "ui": {
+              "position": {
+                "x": 370,
+                "y": 430
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "rejected"
+                ]
+              },
+              "attributesExpanded": false,
+              "showSystemAttributes": false
+            },
+            "binding": {
+              "resourceId": "resource_86ed2630-df55-4c15-b5a6-e835723605fb",
+              "datasetId": "dataset_e04b546e-cfdc-48c1-be3d-e8af6694b9af",
+              "layerId": "layer_4d225e72-4434-49b9-a9d5-877e2168c756"
+            }
+          },
+          {
+            "id": "node_dbc2f5d4-e924-498e-abab-8fd06590597d",
+            "operator": "core.point-from-coordinates",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "xField": "LON",
+              "yField": "LAT",
+              "zField": "",
+              "crs": "EPSG:4326"
+            },
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "output",
+                "labelKey": "ports.output",
+                "role": "data"
+              },
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "primaryOutput": "output",
+            "ui": {
+              "position": {
+                "x": -220,
+                "y": 400
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "output",
+                  "rejected"
+                ]
+              },
+              "portSchemasExpanded": {
+                "outputs": []
+              }
+            }
+          },
+          {
+            "id": "node_c338b801-432c-4ef3-a76b-4226d4cfb0dc",
+            "operator": "core.reprojector",
+            "operatorVersion": 1,
+            "title": "",
+            "parameters": {
+              "targetCrs": "EPSG:2154"
+            },
+            "confirmed": true,
+            "enabled": true,
+            "inputs": [
+              {
+                "id": "input",
+                "labelKey": "ports.input",
+                "role": "data"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "output",
+                "labelKey": "ports.output",
+                "role": "data"
+              },
+              {
+                "id": "rejected",
+                "labelKey": "ports.rejected",
+                "role": "rejected"
+              }
+            ],
+            "primaryInput": "input",
+            "primaryOutput": "output",
+            "ui": {
+              "position": {
+                "x": 80,
+                "y": 430
+              },
+              "portOrder": {
+                "inputs": [
+                  "input"
+                ],
+                "outputs": [
+                  "output",
+                  "rejected"
+                ]
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge_a62a8401-d36c-4b22-a6f1-b4ce47358369",
+            "source": {
+              "node": "node_6c2ef97f-6a5a-42c8-b603-b26d9cbfcb3e",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_7e682279-c4a3-4272-8cab-a810e1eba6d2",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_69321bba-91e6-496e-89d9-c8b9ba9fdf43",
+            "source": {
+              "node": "node_7e682279-c4a3-4272-8cab-a810e1eba6d2",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_427274d3-b570-4dea-bb76-a2c309bb51af",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_75cd4cb2-1849-452b-8d71-12d6cd0783c0",
+            "source": {
+              "node": "node_92af228e-9b47-4f64-af5b-a3cb3ed64e78",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_c1f2d479-30dd-40ce-af38-0edaa65d0b99",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_efa4a76a-5bf4-45e1-a17c-fdc7f3e5ebb6",
+            "source": {
+              "node": "node_cdea1c0b-a4ab-4652-9233-48fafdc4629a",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_92af228e-9b47-4f64-af5b-a3cb3ed64e78",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_65ed9458-d35f-4645-b6aa-3de91c756896",
+            "source": {
+              "node": "node_c1f2d479-30dd-40ce-af38-0edaa65d0b99",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_06d64eb4-ae3f-4766-a506-5940741bdbda",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_6b6a135b-8dfc-4639-8adc-19ad73675985",
+            "source": {
+              "node": "node_06d64eb4-ae3f-4766-a506-5940741bdbda",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_6c2ef97f-6a5a-42c8-b603-b26d9cbfcb3e",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_9b87077c-2389-424f-a14e-d7b01cec1e57",
+            "source": {
+              "node": "node_06d64eb4-ae3f-4766-a506-5940741bdbda",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_f3d9bba6-21a8-46e1-b979-0a67ffaaf28d",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_382eda20-2544-480a-b3fc-f0d322f4570a",
+            "source": {
+              "node": "node_92af228e-9b47-4f64-af5b-a3cb3ed64e78",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_ca1255df-9bd8-43a4-b7ff-bf5582f6d5c8",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_73562dc1-644f-453f-bf5c-fa172aeb76dd",
+            "source": {
+              "node": "node_ca1255df-9bd8-43a4-b7ff-bf5582f6d5c8",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_42813b14-cec0-4810-9a8d-51309a4438fd",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_33f3f211-e58b-47a6-a301-37c04ec70b5f",
+            "source": {
+              "node": "node_42813b14-cec0-4810-9a8d-51309a4438fd",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_3be035c2-1677-4315-9db5-161bfb39ae6f",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_0ea2c4fb-44fe-43f4-b23d-959b9463d1e8",
+            "source": {
+              "node": "node_42813b14-cec0-4810-9a8d-51309a4438fd",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_dbc2f5d4-e924-498e-abab-8fd06590597d",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_87bb128a-14ce-4109-aabf-5c37d3355a60",
+            "source": {
+              "node": "node_dbc2f5d4-e924-498e-abab-8fd06590597d",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_c338b801-432c-4ef3-a76b-4226d4cfb0dc",
+              "port": "input"
+            },
+            "enabled": true
+          },
+          {
+            "id": "edge_71700a7c-c5e4-4f06-a2f5-ff102e6c5db8",
+            "source": {
+              "node": "node_c338b801-432c-4ef3-a76b-4226d4cfb0dc",
+              "port": "output"
+            },
+            "target": {
+              "node": "node_81c52c79-8e43-4908-87d2-1f5fc86c7de4",
+              "port": "input"
+            },
+            "enabled": true
+          }
+        ],
+        "execution": {
+          "captureOutputs": true
+        }
+      }
+    }
+  ]
+}

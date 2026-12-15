@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Forestier — Parcelle OY N° 175 · Méolans-Revel (WebGIS)</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Full-Viewport Map Canvas -->
+  <div id="map" role="application" aria-label="Carte WebGIS interactive de la parcelle OY 175 à Méolans-Revel"></div>
+
+  <!-- Active Map Banner (Top Center) -->
+  <div id="active-map-pill" class="active-map-pill">
+    <span id="active-map-dot" class="pill-dot"></span>
+    <span id="active-map-label">Carte 2 — Morphologie du terrain</span>
+    <span class="pill-sep">·</span>
+    <span class="pill-parcel">Parcelle 0Y N° 175</span>
+  </div>
+
+  <!-- Reopen Sidebar Button -->
+  <button id="sidebar-reopen" class="sidebar-reopen-btn" aria-label="Ouvrir le panneau latéral">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <span>Parcelle OY 175</span>
+  </button>
+
+  <!-- Main Glassmorphic Sidebar -->
+  <aside id="sidebar" class="sidebar" aria-label="Panneau de contrôle, cartes et filtres">
+    <header class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 6 12h4l-3 8h10l-3-8h4L12 2z"/></svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Parcelle OY N° 175</h1>
+          <div class="brand-subtitle">Méolans-Revel (04) · Forêt &amp; Sol</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-info-parcelle" class="icon-btn" title="Fiche complète de la parcelle" aria-label="Fiche parcelle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>
+        <button id="btn-theme" class="icon-btn" title="Basculer mode sombre / clair" aria-label="Mode sombre">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="btn-collapse-sidebar" class="icon-btn" title="Réduire le panneau" aria-label="Réduire le panneau">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Summary Bar -->
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div id="kpi-surface" class="kpi-value">48,69 ha</div>
+        <div class="kpi-label">Superficie</div>
+      </div>
+      <div class="kpi-card">
+        <div id="kpi-alti" class="kpi-value">1680–2130m</div>
+        <div class="kpi-label">Altitudes</div>
+      </div>
+      <div class="kpi-card">
+        <div id="kpi-layers" class="kpi-value">5 cartes</div>
+        <div class="kpi-label">Couches SIG</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="sidebar-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="cartes" role="tab" aria-selected="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        5 Cartes &amp; Filtres
+      </button>
+      <button class="tab-btn" data-tab="layers" role="tab" aria-selected="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        Couches SIG
+      </button>
+    </nav>
+
+    <!-- Tab 1: 4 Cartes Selector & Interactive Filters -->
+    <section id="tab-cartes" class="tab-panel active">
+      <div class="panel-scroll">
+
+        <!-- 4 Thematic Maps Cards -->
+        <div>
+          <div class="filter-label-row">
+            <span class="panel-section-title" style="margin:0;">Cartographies thématiques</span>
+            <button id="btn-reset-all" class="reset-filters-btn">Réinitialiser</button>
+          </div>
+          <div class="map-cards-grid" id="map-cards-grid">
+            <button class="map-card" data-preset="localisation">
+              <div class="map-card-icon" style="background:rgba(245,158,11,0.14); color:#d97706;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="map-card-body">
+                <div class="map-card-title">1. Localisation</div>
+                <div class="map-card-sub">Dép. 04 · Méolans-Revel · OY 175</div>
+              </div>
+              <span class="map-card-badge">BD TOPO</span>
+            </button>
+
+            <button class="map-card active" data-preset="morphologie">
+              <div class="map-card-icon" style="background:rgba(22,163,74,0.14); color:#15803d;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+              </div>
+              <div class="map-card-body">
+                <div class="map-card-title">2. Morphologie du terrain</div>
+                <div class="map-card-sub">Conifères · Courbes · Hydro · Route</div>
+              </div>
+              <span class="map-card-badge">RGE ALTI</span>
+            </button>
+
+            <button class="map-card" data-preset="sols">
+              <div class="map-card-icon" style="background:rgba(139,115,85,0.18); color:#8b7355;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 17 12 22 22 17"/><path d="M2 12 12 17 22 12"/><polygon points="12 2 2 7 12 12 22 7 12 2"/></svg>
+              </div>
+              <div class="map-card-body">
+                <div class="map-card-title">3. Répartition du sol</div>
+                <div class="map-card-sub">Lithosol · Rendisol · Rankosol</div>
+              </div>
+              <span class="map-card-badge">Pédologie</span>
+            </button>
+
+            <button class="map-card" data-preset="recouvrement">
+              <div class="map-card-icon" style="background:rgba(28,130,65,0.16); color:#1c8241;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22v-7"/><path d="M12 15a5 5 0 0 0 5-5c0-4-5-8-5-8S7 6 7 10a5 5 0 0 0 5 5Z"/></svg>
+              </div>
+              <div class="map-card-body">
+                <div class="map-card-title">4. Recouvrement du sol</div>
+                <div class="map-card-sub">Conifère · Pelouse · Broussaille…</div>
+              </div>
+              <span class="map-card-badge">Habillage</span>
+            </button>
+
+            <button class="map-card" data-preset="pente">
+              <div class="map-card-icon" style="background:linear-gradient(135deg, rgba(254,217,118,0.45), rgba(227,26,28,0.22)); color:#c81e1e;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 20h18L15 5 3 20z"/></svg>
+              </div>
+              <div class="map-card-body">
+                <div class="map-card-title">5. Pourcentage de pente</div>
+                <div class="map-card-sub">Gradient 0 % → 100 % · Courbes RGE ALTI</div>
+              </div>
+              <span class="map-card-badge">Pente %</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Scale Jump -->
+        <div class="filter-box">
+          <div class="filter-label-row">
+            <span class="filter-label">Ciblage géographique</span>
+          </div>
+          <div class="scale-btn-row">
+            <button class="scale-btn active" id="zoom-parcelle">Parcelle OY 175</button>
+            <button class="scale-btn" id="zoom-commune">Méolans-Revel</button>
+            <button class="scale-btn" id="zoom-dep">Dép. 04</button>
+          </div>
+        </div>
+
+        <!-- Filter: Type de sol (Carte 3) -->
+        <div class="filter-box">
+          <div class="filter-label-row">
+            <span class="filter-label">Filtre — Type de sol</span>
+            <span id="sol-active-hint" class="filter-hint">Tous</span>
+          </div>
+          <div id="sol-chips" class="chip-row">
+            <button class="chip active" data-sol="all">Tous</button>
+            <button class="chip" data-sol="Rendisol"><span class="dot" style="background:#e5cf8e; border:1px solid rgba(0,0,0,0.2);"></span>Rendisol</button>
+            <button class="chip" data-sol="Lithosol"><span class="dot" style="background:#8b7355;"></span>Lithosol</button>
+            <button class="chip" data-sol="Rankosol"><span class="dot" style="background:#c98a82;"></span>Rankosol</button>
+          </div>
+          <div id="sol-bars" class="stat-bars"></div>
+        </div>
+
+        <!-- Filter: Recouvrement / Habillage du sol (Carte 4) -->
+        <div class="filter-box">
+          <div class="filter-label-row">
+            <span class="filter-label">Filtre — Habillage du sol</span>
+            <span id="rec-active-hint" class="filter-hint">Tous</span>
+          </div>
+          <div id="rec-chips" class="chip-row">
+            <button class="chip active" data-rec="all">Tous</button>
+            <button class="chip" data-rec="Conifère"><span class="dot" style="background:#1c8241;"></span>Conifère</button>
+            <button class="chip" data-rec="Pelouse"><span class="dot" style="background:#9fd39c;"></span>Pelouse</button>
+            <button class="chip" data-rec="Broussaille"><span class="dot" style="background:#0b4619;"></span>Broussaille</button>
+            <button class="chip" data-rec="Feuillu"><span class="dot" style="background:#4aa96c;"></span>Feuillu</button>
+            <button class="chip" data-rec="Sol nu"><span class="dot" style="background:#d8eed6; border:1px solid rgba(0,0,0,0.25);"></span>Sol nu</button>
+          </div>
+          <div id="rec-bars" class="stat-bars"></div>
+        </div>
+
+        <!-- Filter: Pourcentage de pente (Carte 5) -->
+        <div class="filter-box slope-filter-box">
+          <div class="filter-label-row">
+            <span class="filter-label">Curseur — Pourcentage de pente</span>
+            <span id="slope-active-hint" class="filter-hint">0 % – 100 %</span>
+          </div>
+          <div class="slope-ramp-bar" id="slope-ramp-preview"></div>
+          <div class="slope-ramp-ticks">
+            <span>0 %</span>
+            <span>25 %</span>
+            <span>50 %</span>
+            <span>75 %</span>
+            <span>100 %</span>
+          </div>
+          <div class="range-wrap" style="margin-top:8px;">
+            <div class="range-item">
+              <label for="range-slope-min">Pente minimale <span id="val-slope-min">0 %</span></label>
+              <input id="range-slope-min" type="range" min="0" max="95" step="5" value="0" />
+            </div>
+            <div class="range-item">
+              <label for="range-slope-max">Pente maximale <span id="val-slope-max">100 %</span></label>
+              <input id="range-slope-max" type="range" min="5" max="100" step="5" value="100" />
+            </div>
+          </div>
+          <div class="slope-palette-row">
+            <span class="slope-palette-label">Couleur de forme :</span>
+            <div id="slope-palette-chips" class="chip-row">
+              <button class="chip active" data-palette="qgis"><span class="dot" style="background:linear-gradient(90deg,#fff5a5,#fe9e42,#9e0020);"></span>QGIS</button>
+              <button class="chip" data-palette="risque"><span class="dot" style="background:linear-gradient(90deg,#22c55e,#eab308,#dc2626);"></span>Risque</button>
+              <button class="chip" data-palette="relief"><span class="dot" style="background:linear-gradient(90deg,#e0f2fe,#6366f1,#581c87);"></span>Relief</button>
+            </div>
+          </div>
+          <div id="slope-live-summary" class="slope-live-summary">Surface affichée : 48,69 ha (100 %)</div>
+        </div>
+
+        <!-- Sliders: Opacity & Contour Altitude Filter -->
+        <div class="filter-box">
+          <div class="range-wrap">
+            <div class="range-item">
+              <label for="range-opacity">Opacité des couches <span id="val-opacity">85 %</span></label>
+              <input id="range-opacity" type="range" min="15" max="100" step="5" value="85" />
+            </div>
+            <div class="range-item">
+              <label for="range-alt-min">Courbes de niveau ≥ <span id="val-alt-min">1650 m</span></label>
+              <input id="range-alt-min" type="range" min="1650" max="2100" step="25" value="1650" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Tab 2: Detailed GIS Layer Manager -->
+    <section id="tab-layers" class="tab-panel">
+      <div class="layers-scroll">
+
+        <div>
+          <div class="panel-section-title">Carte 1 — Localisation</div>
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:rgba(100,116,139,0.15); border:2px solid #475569;"></span>
+              <div>
+                <div class="toggle-title">Département 04</div>
+                <div class="toggle-sub">Alpes-de-Haute-Provence</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-dep04" type="checkbox" /><span class="switch-slider"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:rgba(148,163,184,0.22); border:2px dashed #334155;"></span>
+              <div>
+                <div class="toggle-title">Commune de Méolans-Revel</div>
+                <div class="toggle-sub">Contour BD TOPO (12 803 ha)</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-commune" type="checkbox" checked /><span class="switch-slider"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:transparent; border:2.5px solid #0f172a;"></span>
+              <div>
+                <div class="toggle-title">Parcelle d'étude (OY 175)</div>
+                <div class="toggle-sub">Cadastre IGN · 48,69 ha</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-parcelle" type="checkbox" checked /><span class="switch-slider"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:#f59e0b; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px #d97706;"></span>
+              <div>
+                <div class="toggle-title">Point de localisation</div>
+                <div class="toggle-sub">Repère parcelle cadastrale choisie</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-pin" type="checkbox" /><span class="switch-slider"></span></span>
+          </label>
+        </div>
+
+        <div>
+          <div class="panel-section-title">Carte 2 — Morphologie du terrain</div>
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:#7ec879; border:1px solid #166534;"></span>
+              <div>
+                <div class="toggle-title">Forêt Conifères</div>
+                <div class="toggle-sub">Couverture forestière &amp; symboles ▲</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-foret" type="checkbox" checked /><span class="switch-slider"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:#7c5a43; height:4px;"></span>
+              <div>
+                <div class="toggle-title">Courbes de niveau</div>
+                <div class="toggle-sub">IGN RGE ALTI · Équidistance 25 m</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-contours" type="checkbox" checked /><span class="switch-slider"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:#3b82f6; height:4px;"></span>
+              <div>
+                <div class="toggle-title">Réseau hydrographique</div>
+                <div class="toggle-sub">Talwegs &amp; écoulements BD TOPO</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-hydro" type="checkbox" checked /><span class="switch-slider"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:transparent; color:#2563eb; font-weight:800; font-size:11px; display:grid; place-items:center;">&raquo;</span>
+              <div>
+                <div class="toggle-title">Sens d'écoulement</div>
+                <div class="toggle-sub">Flèches directionnelles amont → aval</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-flow" type="checkbox" checked /><span class="switch-slider"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:#ffffff; border:2px solid #0f172a; height:7px; border-radius:4px;"></span>
+              <div>
+                <div class="toggle-title">Routes &amp; pistes forestières</div>
+                <div class="toggle-sub">Réseau routier IGN BD TOPO</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-routes" type="checkbox" checked /><span class="switch-slider"></span></span>
+          </label>
+        </div>
+
+        <div>
+          <div class="panel-section-title">Cartes 3, 4 &amp; 5 — Sol, Recouvrement &amp; Pente</div>
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:linear-gradient(135deg, #c98a82 0%, #e5cf8e 50%, #8b7355 100%);"></span>
+              <div>
+                <div class="toggle-title">Répartition du sol</div>
+                <div class="toggle-sub">Lithosol, Rendisol, Rankosol</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-sols" type="checkbox" /><span class="switch-slider"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:linear-gradient(135deg, #0b4619 0%, #1c8241 55%, #9fd39c 100%);"></span>
+              <div>
+                <div class="toggle-title">Recouvrement du sol</div>
+                <div class="toggle-sub">Conifère, Pelouse, Broussaille, Feuillu, Sol nu</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-recouvrement" type="checkbox" /><span class="switch-slider"></span></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-swatch" style="background:linear-gradient(90deg, #fff5a5 0%, #fe9e42 50%, #9e0020 100%);"></span>
+              <div>
+                <div class="toggle-title">Pourcentage de pente</div>
+                <div class="toggle-sub">Gradient 0 % → 100 % (IGN RGE ALTI)</div>
+              </div>
+            </div>
+            <span class="switch"><input id="toggle-pente" type="checkbox" /><span class="switch-slider"></span></span>
+          </label>
+        </div>
+
+      </div>
+    </section>
+  </aside>
+
+  <!-- Parcelle Detail Slide-Over Drawer -->
+  <aside id="detail-drawer" class="detail-drawer" aria-label="Fiche technique de la parcelle OY 175">
+    <div class="detail-header">
+      <div>
+        <div class="detail-badges">
+          <span class="diff-badge" style="background:#15803d;">Parcelle forestière</span>
+          <span class="badge-soft">Section 0Y · N° 175</span>
+          <span class="badge-soft">INSEE 04161</span>
+        </div>
+        <h2 class="detail-title">Méolans-Revel — Parcelle OY 175</h2>
+      </div>
+      <button id="btn-close-detail" class="icon-btn" title="Fermer" aria-label="Fermer la fiche">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="detail-body" class="detail-body"></div>
+    <div class="detail-footer">
+      <button id="btn-zoom-parcelle-drawer" class="btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        Centrer
+      </button>
+      <button id="btn-export-geojson" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exporter GeoJSON
+      </button>
+    </div>
+  </aside>
+
+  <!-- Cartographic North Arrow (Flèche du Nord) -->
+  <div class="north-arrow" title="Orientation : Nord géographique" aria-label="Flèche du Nord">
+    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="20" y="9.5" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif">N</text>
+      <polygon points="20,12 26,33 20,28.5" fill="#0f766e" />
+      <polygon points="20,12 14,33 20,28.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <!-- Floating Vertical Map Toolbar -->
+  <div class="map-toolbar" role="toolbar" aria-label="Outils cartographiques">
+    <button id="tool-zoom-in" class="tool-btn" title="Zoom avant" aria-label="Zoom avant">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button id="tool-zoom-out" class="tool-btn" title="Zoom arrière" aria-label="Zoom arrière">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <button id="tool-reset" class="tool-btn" title="Recentrer sur la parcelle OY 175" aria-label="Recentrer">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <div class="toolbar-divider"></div>
+    <button id="tool-basemap" class="tool-btn" title="Changer de fond de carte" aria-label="Fonds de carte">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+    </button>
+    <button id="tool-measure" class="tool-btn" title="Mesurer une distance" aria-label="Outil de mesure">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+    </button>
+    <button id="tool-locate" class="tool-btn" title="Me géolocaliser" aria-label="Ma position">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
+    </button>
+    <div class="toolbar-divider"></div>
+    <button id="tool-fullscreen" class="tool-btn" title="Plein écran" aria-label="Mode plein écran">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button id="tool-print" class="tool-btn" title="Imprimer la carte" aria-label="Imprimer">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    </button>
+  </div>
+
+  <!-- Basemap Switcher Popover -->
+  <div id="basemap-popover" class="basemap-popover" aria-label="Choix du fond de carte">
+    <div class="panel-section-title">Fond de carte</div>
+    <div id="basemap-grid" class="basemap-grid"></div>
+  </div>
+
+  <!-- Distance Measure Active Banner -->
+  <div id="measure-banner" class="measure-banner">
+    <span>Mesure : <span id="measure-dist" class="measure-dist">0.00 km</span></span>
+    <button id="btn-measure-clear" class="measure-clear-btn">Effacer</button>
+    <button id="btn-measure-close" class="measure-clear-btn">Terminer</button>
+  </div>
+
+  <!-- Dynamic Interactive Cartographic Legend -->
+  <section id="map-legend" class="map-legend" aria-label="Légende de la carte">
+    <div id="legend-header" class="legend-header">
+      <div class="legend-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5"/><circle cx="3.5" cy="12" r="1.5"/><circle cx="3.5" cy="18" r="1.5"/></svg>
+        Légende dynamique
+      </div>
+      <svg class="legend-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <div id="legend-body" class="legend-body"></div>
+  </section>
+
+  <!-- Live Coordinates & Projection Bar -->
+  <div class="status-bar" aria-label="Coordonnées géographiques">
+    <span id="status-coords">44.3672° N, 6.4877° E</span>
+    <span class="status-sep"></span>
+    <span>WGS 84</span>
+    <span class="status-sep"></span>
+    <span id="status-zoom">Zoom 15</span>
+    <span class="status-sep"></span>
+    <span>Hackathon 2026 · Équipe 2</span>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/localisation.js"></script>
+  <script src="data/morphologie.js"></script>
+  <script src="data/sols.js"></script>
+  <script src="data/recouvrement.js"></script>
+  <script src="data/pente.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

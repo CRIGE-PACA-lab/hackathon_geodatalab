@@ -1,0 +1,577 @@
+<title>Érosion du Bergeracois</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dark map-led hero, then editorial bands. The factor chain reads left to right as a multiplication and stacks on phones. */
+:root {
+  --bg: #f1f2ef;
+  --surface: #fbfbfa;
+  --ink: #1a1f24;
+  --muted: #58626a;
+  --line: #d6dad6;
+  --water: #1b5fbf;
+  --hazard: #c8245c;
+  --soil: #d4960a;
+  --panel: #20252a;
+  --panel-ink: #eef0ee;
+  --hero-accent: #f2b73a;
+  --hero-muted: #a9b2b8;
+  --hero-line: #38414a;
+  --font-display: "Bitter", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171a; --surface: #1c2125; --ink: #e9ecea; --muted: #9aa4ab; --line: #2f373d;
+    --water: #6aaaff; --hazard: #ff6a98; --soil: #f2b73a; --panel: #0e1113; --panel-ink: #eef0ee;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171a; --surface: #1c2125; --ink: #e9ecea; --muted: #9aa4ab; --line: #2f373d;
+  --water: #6aaaff; --hazard: #ff6a98; --soil: #f2b73a; --panel: #0e1113; --panel-ink: #eef0ee;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--water); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--soil); outline-offset: 3px; border-radius: 4px; }
+
+.in {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.eyebrow {
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 .75rem;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0; }
+.prose { max-width: 66ch; }
+.prose p + p { margin-top: 1rem; }
+
+/* Hero */
+.hero {
+  background: var(--panel);
+  color: var(--panel-ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+  padding-bottom: 4rem;
+}
+.top {
+  display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: center;
+  padding-block: .5rem 3.5rem;
+}
+.brand { font-family: var(--font-display); font-weight: 700; letter-spacing: .01em; }
+.top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: .9rem; }
+.top nav a { color: var(--hero-muted); text-decoration: none; }
+.top nav a:hover { color: var(--panel-ink); text-decoration: underline; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3rem; align-items: center; }
+.hero .eyebrow { color: var(--hero-accent); }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -.01em; }
+.hero h1 em { font-style: normal; color: var(--hero-accent); }
+.lede { margin-top: 1.5rem; max-width: 52ch; font-size: 1.12rem; color: #d3d9dc; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .75rem 1.25rem; border-radius: 6px; font-weight: 600; font-size: .95rem; text-decoration: none;
+  border: 1.5px solid var(--hero-accent);
+}
+.btn.primary { background: var(--hero-accent); color: #1a1f24; }
+.btn.ghost { color: var(--panel-ink); border-color: var(--hero-line); }
+.btn.ghost:hover { border-color: var(--panel-ink); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; margin: 2.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--hero-line); }
+.facts div { min-width: 0; }
+.facts dt { font-family: var(--font-mono); font-size: 1.15rem; color: var(--hero-accent); }
+.facts dd { margin: .15rem 0 0; font-size: .85rem; color: var(--hero-muted); }
+.hero-map { margin: 0; }
+.hero-map img { border-radius: 8px; border: 1px solid var(--hero-line); background: #fff; }
+.hero-map figcaption { font-size: .8rem; color: var(--hero-muted); margin-top: .6rem; }
+
+/* Bands */
+.band { padding-block: 4.5rem; }
+.band.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.head { margin-bottom: 2.25rem; }
+.head p { margin-top: .9rem; color: var(--muted); max-width: 62ch; }
+
+/* Challenge */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.6rem; min-width: 0; }
+.band.alt .card { background: var(--bg); }
+.card .tag { font-family: var(--font-mono); font-size: .78rem; color: var(--hazard); margin-bottom: .6rem; display: block; }
+.card h3 { margin-bottom: .6rem; }
+.card p { color: var(--muted); }
+.challenge-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: start; }
+.stack { display: grid; gap: 1.25rem; }
+
+/* Chain */
+.chain { display: grid; gap: .75rem; align-items: stretch; }
+.op { font-family: var(--font-mono); font-size: 1.5rem; color: var(--muted); text-align: center; align-self: center; }
+.factor { border: 1px solid var(--line); border-top: 4px solid var(--soil); border-radius: 10px; padding: 1.2rem 1.2rem 1.3rem; background: var(--bg); min-width: 0; }
+.factor.relief { border-top-color: #6c7a89; }
+.factor.climat { border-top-color: var(--water); }
+.factor.occ { border-top-color: #4d9a52; }
+.factor h3 { font-size: 1.05rem; margin-bottom: .5rem; }
+.factor p { font-size: .9rem; color: var(--muted); line-height: 1.55; }
+.factor .range { display: block; margin-top: .8rem; font-family: var(--font-mono); font-size: .78rem; color: var(--ink); }
+.result { background: var(--panel); color: var(--panel-ink); border-radius: 10px; padding: 1.2rem; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+.result h3 { font-size: 1.05rem; }
+.result p { font-size: .9rem; color: var(--hero-muted); line-height: 1.55; }
+.ramp { display: flex; height: 12px; border-radius: 6px; overflow: hidden; }
+.ramp span { flex: 1; }
+.ramp-l { display: flex; justify-content: space-between; font-size: .72rem; color: var(--hero-muted); margin-top: .35rem; }
+@media (min-width: 980px) {
+  .chain { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1.1fr; }
+}
+.second-chain { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; counter-reset: s; }
+.step { border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.2rem; background: var(--bg); min-width: 0; }
+.step b { display: block; font-family: var(--font-display); margin-bottom: .35rem; }
+.step span { font-size: .88rem; color: var(--muted); display: block; line-height: 1.5; }
+.sub { font-family: var(--font-display); font-size: 1.15rem; margin-top: 3rem; margin-bottom: .75rem; }
+
+pre, .code {
+  font-family: var(--font-mono);
+  font-size: .86rem;
+  line-height: 1.7;
+  background: var(--panel);
+  color: var(--panel-ink);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  margin: 0;
+  overflow-x: auto;
+}
+pre .k { color: var(--hero-accent); }
+pre .c { color: var(--hero-muted); }
+
+/* Index tables */
+.indices { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+.idx { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem 1.25rem 1.3rem; min-width: 0; }
+.idx h3 { font-size: 1rem; }
+.idx small { display: block; color: var(--muted); font-size: .8rem; margin: .2rem 0 .9rem; }
+.idx table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.idx td { padding: .38rem 0; border-top: 1px solid var(--line); vertical-align: middle; }
+.idx td:last-child { text-align: right; width: 3rem; }
+.pill {
+  display: inline-block; min-width: 2rem; text-align: center; padding: .1rem .5rem; border-radius: 99px;
+  font-family: var(--font-mono); font-size: .82rem; color: var(--ink);
+  background: color-mix(in srgb, var(--hazard) calc(var(--v) * 70%), var(--surface));
+  border: 1px solid var(--line);
+}
+
+/* Formulas */
+.formulas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.formula { min-width: 0; }
+.formula h3 { margin-bottom: .35rem; }
+.formula > p { color: var(--muted); font-size: .92rem; margin-bottom: 1rem; }
+.legend { margin-top: .9rem; font-size: .84rem; color: var(--muted); }
+
+/* Maps */
+.maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.map { margin: 0; min-width: 0; }
+.map.wide { grid-column: 1 / -1; }
+.map img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+.map figcaption { margin-top: .9rem; }
+.map h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+.map p { color: var(--muted); font-size: .94rem; max-width: 70ch; }
+.map.wide figcaption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem; }
+
+/* Data */
+.data-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
+.data-list .card { padding: 1.3rem; }
+.data-list h3 { font-size: 1.02rem; margin-bottom: .4rem; }
+.data-list p { font-size: .9rem; }
+.data-list .src { display: block; margin-top: .7rem; font-family: var(--font-mono); font-size: .74rem; color: var(--ink); }
+.limits { margin-top: 3rem; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+
+/* Repo */
+.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.file { display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; background: var(--bg); min-width: 0; }
+.file:hover { border-color: var(--water); }
+.file code { font-family: var(--font-mono); font-size: .84rem; color: var(--water); overflow-wrap: anywhere; }
+.file span { display: block; margin-top: .4rem; font-size: .9rem; color: var(--muted); line-height: 1.55; }
+
+.more { display: block; margin-top: .6rem; font-size: .82rem; font-weight: 500; }
+.step .more { margin-top: .55rem; }
+.src a { color: var(--water); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--water) 40%, transparent); }
+.src a:hover { border-bottom-color: var(--water); }
+.idx small a, .legend a { color: var(--muted); }
+.imglink { display: block; }
+.refs { display: flex; flex-wrap: wrap; gap: .6rem; }
+.refs a { display: inline-block; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); font-size: .88rem; text-decoration: none; color: var(--ink); }
+.refs a:hover { border-color: var(--water); color: var(--water); }
+
+/* Team */
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.team .card p { color: var(--ink); }
+.team .org { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: .8rem; display: block; }
+.team ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; font-weight: 500; }
+
+footer { background: var(--panel); color: var(--hero-muted); padding-block: 2.5rem; font-size: .88rem; padding-bottom: calc(2.5rem); }
+footer a { color: var(--panel-ink); }
+footer .in { display: flex; flex-wrap: wrap; gap: 1rem 3rem; justify-content: space-between; }
+footer p { max-width: 60ch; }
+
+@media (max-width: 900px) {
+  .hero-grid, .challenge-grid, .formulas, .team, .two, .maps { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { gap: 2.5rem; }
+  .challenge-grid { gap: 2rem; }
+  .second-chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map.wide figcaption, .limits { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .band { padding-block: 3.25rem; }
+  .top { padding-bottom: 2.5rem; }
+}
+@media (max-width: 520px) {
+  .second-chain { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+
+<header class="hero">
+  <div class="in">
+    <div class="top">
+      <span class="brand">hackathon_2026</span>
+      <nav aria-label="Sections">
+        <a href="#defi">Le défi</a>
+        <a href="#methode">La méthode</a>
+        <a href="#cartes">Les cartes</a>
+        <a href="#depot">Le dépôt</a>
+        <a href="#equipe">L'équipe</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Hackathon Geodatalab 2026 · Équipe B · Toulouse</p>
+        <h1>Où la terre part, où elle <em>arrive</em></h1>
+        <p class="lede">Une chaîne de traitement QGIS inspirée du modèle MESALES. Elle repère, sur le Bergeracois en Dordogne, les secteurs qui produisent de la terre et ceux où le ruissellement la dépose, au contact des bâtiments, des routes et des cours d'eau.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Tristan14123/hackathon_2026">Voir le dépôt GitHub</a>
+          <a class="btn ghost" href="#cartes">Parcourir les cartes</a>
+        </div>
+        <dl class="facts">
+          <div><dt>1/25 000</dt><dd>Bergeracois, Dordogne</dd></div>
+          <div><dt>5 m</dt><dd>grille de travail des rasters</dd></div>
+          <div><dt>4 facteurs</dt><dd>sol, relief, climat, occupation</dd></div>
+          <div><dt>2 cartes</dt><dd>aléa érosion, accumulation</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-map">
+        <a class="imglink" href="https://github.com/Tristan14123/hackathon_2026/blob/main/Carte2_accumulation_bergeracois.png"><img src="img/accumulation.jpg" width="1600" height="1131" alt="Carte des zones d'accumulation du Bergeracois avec un zoom sur Bergerac où les bâtiments sont colorés selon leur risque"></a>
+        <figcaption>Zones d'accumulation du ruissellement et risque par bâtiment, zoom sur Bergerac.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="defi">
+    <div class="in challenge-grid">
+      <div>
+        <p class="eyebrow">Le défi</p>
+        <h2>Une pluie, un sol, une pente, et ce qui se trouve en bas</h2>
+        <div class="prose" style="margin-top:1.25rem">
+          <p>L'érosion hydrique est irréversible. Les orages plus intenses, l'arrachage des vignes, la disparition des haies et l'artificialisation des sols l'aggravent. En aval, elle abîme les routes et les maisons, envase les rivières et transporte des contaminants.</p>
+          <p>Le défi demande de localiser les zones de production de sédiments et les zones où ils s'accumulent, pour dire où agir en priorité. L'étude porte sur le Bergeracois au 1/25 000, avec une méthode pensée pour passer ensuite à la Nouvelle-Aquitaine au 1/250 000.</p>
+        </div>
+      </div>
+      <div class="stack">
+        <article class="card">
+          <span class="tag">Objectif 1</span>
+          <h3>Cartographier la production et l'accumulation</h3>
+          <p>Une carte d'aléa érosion en cinq classes qui combine sol, relief, climat et occupation du sol, puis une carte des zones d'accumulation croisée avec les enjeux exposés.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Objectif 2</span>
+          <h3>Simuler un changement de paysage</h3>
+          <p>Si le premier objectif est atteint : arracher des vignes, ajouter des haies, imperméabiliser, relever la matière organique, puis relancer la chaîne pour comparer avant et après. Cet outil viserait les gestionnaires de territoire (GEMAPI, PPRI, PAEC).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="methode">
+    <div class="in">
+      <div class="head">
+        <p class="eyebrow">La méthode</p>
+        <h2>Quatre indices multipliés, pixel par pixel</h2>
+        <p>La méthode adapte le modèle expert MESALES de l'INRAE. Chaque facteur est reclassé en indice entier sur une même grille, puis les rasters sont multipliés. Plus le produit est élevé, plus l'aléa est fort.</p>
+      </div>
+
+      <div class="chain">
+        <article class="factor relief">
+          <h3>Relief</h3>
+          <p>Pente calculée sur le MNT LiDAR HD de l'IGN, fusionné en un seul raster.</p>
+          <span class="range">pente_idx</span>
+          <a class="more" href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">Méthode du relief →</a>
+        </article>
+        <div class="op" aria-hidden="true">×</div>
+        <article class="factor">
+          <h3>Sols, deux indices</h3>
+          <p>Érodibilité et battance, calculées depuis la base sols du Bergeracois au 1/25 000.</p>
+          <span class="range">erodabilite_idx 1–3 · battance_idx 0–3</span>
+          <a class="more" href="https://github.com/Tristan14123/hackathon_2026/tree/main/battance/Couches_sorties">Couche sols du dépôt →</a>
+        </article>
+        <div class="op" aria-hidden="true">×</div>
+        <article class="factor climat">
+          <h3>Climat</h3>
+          <p>Agressivité des pluies, facteur R du modèle RUSLE fourni par l'ESDAC.</p>
+          <span class="range">climat_idx 0–4</span>
+          <a class="more" href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">Méthode de l'érosivité →</a>
+        </article>
+        <div class="op" aria-hidden="true">×</div>
+        <article class="factor occ">
+          <h3>Occupation du sol</h3>
+          <p>OCS GE 2024 et RPG 2024 fusionnés, où le RPG prime sur les zones qui se recouvrent.</p>
+          <span class="range">occsol_idx 0–3</span>
+          <a class="more" href="https://github.com/Tristan14123/hackathon_2026/tree/main/styles%20ocs">Styles QGIS du dépôt →</a>
+        </article>
+        <div class="op" aria-hidden="true">=</div>
+        <article class="result">
+          <div>
+            <h3>Aléa érosion</h3>
+            <p>Produit des indices, découpé en cinq classes par seuils fixes ou par quantiles.</p>
+          </div>
+          <div>
+            <div class="ramp" aria-hidden="true"><span style="background:#4aa84a"></span><span style="background:#a9c43a"></span><span style="background:#f2c230"></span><span style="background:#ee7d2a"></span><span style="background:#d42a2a"></span></div>
+            <div class="ramp-l"><span>faible</span><span>fort</span></div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub">Dans la calculatrice raster de QGIS</h3>
+      <pre><span class="c">// une seule expression, sur des rasters alignés en Lambert-93 (EPSG:2154)</span>
+"pente_idx" * "erodabilite_idx" * "battance_idx" * "climat_idx" * "occsol_idx"</pre>
+
+      <h3 class="sub">Les indices de la matrice</h3>
+      <div class="indices">
+        <div class="idx">
+          <h3>Érodibilité</h3><small><a href="https://github.com/Tristan14123/hackathon_2026/blob/main/battance/Cartes/Erosibilite.jpg">Carte des sols du Bergeracois 25k</a></small>
+          <table>
+            <tr><td>Faiblement érodible</td><td><span class="pill" style="--v:.33">1</span></td></tr>
+            <tr><td>Moyennement érodible</td><td><span class="pill" style="--v:.66">2</span></td></tr>
+            <tr><td>Très érodible</td><td><span class="pill" style="--v:1">3</span></td></tr>
+          </table>
+        </div>
+        <div class="idx">
+          <h3>Battance</h3><small><a href="https://github.com/Tristan14123/hackathon_2026/blob/main/battance/Cartes/Battance.jpg">Carte des sols du Bergeracois 25k</a></small>
+          <table>
+            <tr><td>Non battant</td><td><span class="pill" style="--v:0">0</span></td></tr>
+            <tr><td>Assez battant</td><td><span class="pill" style="--v:.33">1</span></td></tr>
+            <tr><td>Battant</td><td><span class="pill" style="--v:.66">2</span></td></tr>
+            <tr><td>Très battant</td><td><span class="pill" style="--v:1">3</span></td></tr>
+          </table>
+        </div>
+        <div class="idx">
+          <h3>Climat</h3><small><a href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">Agressivité relative des pluies, ESDAC</a></small>
+          <table>
+            <tr><td>Très faible</td><td><span class="pill" style="--v:0">0</span></td></tr>
+            <tr><td>Faible</td><td><span class="pill" style="--v:.25">1</span></td></tr>
+            <tr><td>Moyen</td><td><span class="pill" style="--v:.5">2</span></td></tr>
+            <tr><td>Fort</td><td><span class="pill" style="--v:.75">3</span></td></tr>
+            <tr><td>Très fort</td><td><span class="pill" style="--v:1">4</span></td></tr>
+          </table>
+        </div>
+        <div class="idx">
+          <h3>Occupation du sol</h3><small><a href="https://github.com/Tristan14123/hackathon_2026/blob/main/carte_occ_sol.png">OCS GE + RPG</a></small>
+          <table>
+            <tr><td>Zones humides, eaux</td><td><span class="pill" style="--v:0">0</span></td></tr>
+            <tr><td>Prairies permanentes</td><td><span class="pill" style="--v:0">0</span></td></tr>
+            <tr><td>Forêts, strate arbustive, haies</td><td><span class="pill" style="--v:0">0</span></td></tr>
+            <tr><td>Cultures permanentes</td><td><span class="pill" style="--v:.33">1</span></td></tr>
+            <tr><td>Terres agricoles hétérogènes</td><td><span class="pill" style="--v:.66">2</span></td></tr>
+            <tr><td>Terres agricoles mixtes</td><td><span class="pill" style="--v:.66">2</span></td></tr>
+            <tr><td>Terres arables, sol nu</td><td><span class="pill" style="--v:1">3</span></td></tr>
+            <tr><td>Artificialisé</td><td><span class="pill" style="--v:1">3</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="sub">Du ruissellement aux bâtiments exposés</h3>
+      <div class="second-chain">
+        <div class="step"><b>MNT 1 m</b><span>Le modèle numérique de terrain IGN sert de base au calcul d'écoulement.</span>
+          <a class="more" href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">Méthode →</a></div>
+        <div class="step"><b>Accumulation FD8</b><span>Les cheminements d'eau sont déduits du MNT avec l'algorithme à directions multiples FD8.</span>
+          <a class="more" href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">Méthode →</a></div>
+        <div class="step"><b>Statistiques zonales</b><span>Moyenne, minimum et maximum du raster sont extraits pour chaque bâtiment OpenStreetMap.</span>
+          <a class="more" href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">Méthode →</a></div>
+        <div class="step"><b>Risque par bâtiment</b><span>Les valeurs rejoignent la table des bâtiments, représentés en cinq niveaux, avec routes et cours d'eau.</span>
+          <a class="more" href="https://github.com/Tristan14123/hackathon_2026/blob/main/Carte2_accumulation_bergeracois.png">Voir la carte →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <div class="head">
+        <p class="eyebrow">Les calculs sur les sols</p>
+        <h2>Deux formules, une pour la battance et une pour l'érodibilité</h2>
+        <p>Les données sols sont jointes à la base du Bergeracois, l'unité cartographique est rattachée à son unité typologique de sol majoritaire, puis les indices sont calculés.</p>
+      </div>
+      <div class="formulas">
+        <div class="formula">
+          <h3>Indice de battance</h3>
+          <p>Formule de Rémy et Marin-Laflèche, reclassée ensuite en cinq classes.</p>
+<pre>Is = (1,5 × LF + 0,75 × LG)
+     / (A + 10 × MO)</pre>
+          <p class="legend">LF limons fins, LG limons grossiers, A argile, MO matière organique, tous en %. <a href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">Détail dans la méthodologie →</a></p>
+        </div>
+        <div class="formula">
+          <h3>Facteur d'érodibilité K</h3>
+          <p>Formule EPIC (Williams), reclassée ensuite en quatre classes.</p>
+<pre>K = f_csand × f_cl-si × f_orgC × f_hisand
+f_csand  = 0,2 + 0,3 × exp[−0,0256 × SAN × (1 − LIM/100)]
+f_cl-si  = [LIM / (ARG + LIM)]^0,3
+f_orgC   = 1 − 0,25 × C / [C + exp(3,72 − 2,95 × C)]
+f_hisand = 1 − 0,7 × SN1 / [SN1 + exp(−5,51 + 22,9 × SN1)]
+SN1 = 1 − SAN/100        K(SI) = 0,1317 × K</pre>
+          <p class="legend">SAN sable, LIM limon, ARG argile, C carbone organique, tous en %. Le résultat brut est en unités US. <a href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">Détail dans la méthodologie →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="cartes">
+    <div class="in">
+      <div class="head">
+        <p class="eyebrow">Les cartes du dépôt</p>
+        <h2>Le Bergeracois en quatre cartes</h2>
+        <p>Trois couches d'entrée de l'analyse multicritère, puis la carte des zones d'accumulation. Le territoire d'étude couvre deux bassins versants, dont celui de Bergerac au nord.</p>
+      </div>
+      <div class="maps">
+        <figure class="map wide">
+          <a class="imglink" href="https://github.com/Tristan14123/hackathon_2026/blob/main/Carte2_accumulation_bergeracois.png"><img src="img/accumulation.jpg" width="1600" height="1131" alt="Zones d'accumulation du Bergeracois et risque par bâtiment"></a>
+          <figcaption>
+            <h3>Zones d'accumulation et risque par bâtiment</h3>
+            <p>Les écoulements concentrés suivent la vallée de la Dordogne et les talwegs. Dans le zoom sur Bergerac, chaque bâtiment est coloré du minimum au maximum selon la valeur d'accumulation qui le touche. Fond de plan et données OSM, accumulation calculée sur le MNT 1 m de l'IGN.</p>
+            <a class="more" href="https://github.com/Tristan14123/hackathon_2026/blob/main/Carte2_accumulation_bergeracois.png">Ouvrir la carte sur GitHub →</a>
+          </figcaption>
+        </figure>
+        <figure class="map">
+          <a class="imglink" href="https://github.com/Tristan14123/hackathon_2026/blob/main/carte_occ_sol.png"><img src="img/occupation.jpg" width="1600" height="1131" alt="Carte de l'occupation du sol du Bergeracois en sept classes"></a>
+          <figcaption>
+            <h3>Occupation du sol</h3>
+            <p>Sept classes issues de la fusion OCS GE 2024 et RPG 2024 : terres arables, prairies et pâturages, cultures permanentes, forêts et zones arbustives, eau et zones humides, territoires artificialisés, agricole.</p>
+            <a class="more" href="https://github.com/Tristan14123/hackathon_2026/blob/main/carte_occ_sol.png">Ouvrir la carte sur GitHub →</a>
+          </figcaption>
+        </figure>
+        <figure class="map">
+          <a class="imglink" href="https://github.com/Tristan14123/hackathon_2026/blob/main/battance/Cartes/Battance.jpg"><img src="img/battance.jpg" width="1600" height="1131" alt="Carte de l'indice de battance du Bergeracois en cinq classes"></a>
+          <figcaption>
+            <h3>Indice de battance</h3>
+            <p>Du non battant au très battant. Les fonds de vallon ressortent en brun rouge. La plaine de Bergerac apparaît en gris, faute de données sols.</p>
+            <a class="more" href="https://github.com/Tristan14123/hackathon_2026/blob/main/battance/Cartes/Battance.jpg">Ouvrir la carte sur GitHub →</a>
+          </figcaption>
+        </figure>
+        <figure class="map">
+          <a class="imglink" href="https://github.com/Tristan14123/hackathon_2026/blob/main/battance/Cartes/Erosibilite.jpg"><img src="img/erodibilite.jpg" width="1600" height="1131" alt="Carte de l'indice d'érodibilité du Bergeracois en trois classes"></a>
+          <figcaption>
+            <h3>Indice d'érodibilité</h3>
+            <p>Faiblement, moyennement et très érodible. Les plages très érodibles, en rose, couvrent de larges secteurs du nord et du sud. Mêmes données manquantes que pour la battance.</p>
+            <a class="more" href="https://github.com/Tristan14123/hackathon_2026/blob/main/battance/Cartes/Erosibilite.jpg">Ouvrir la carte sur GitHub →</a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <div class="head">
+        <p class="eyebrow">Données et limites</p>
+        <h2>Ce qui nourrit la chaîne de traitement</h2>
+      </div>
+      <div class="data-list">
+        <article class="card"><h3>Occupation du sol</h3><p>OCS GE 2024 privée des surfaces couvertes par le RPG, puis fusion, harmonisation de l'attribut couv_type et reclassement en neuf catégories avant rasterisation.</p><span class="src"><a href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">OCS GE 2024 · RPG 2024 · IGN</a> · <a href="https://github.com/Tristan14123/hackathon_2026/tree/main/styles%20ocs">styles ocs/</a></span></article>
+        <article class="card"><h3>Sols</h3><p>Base sols du Bergeracois au 1/25 000 jointe à un export de données de la strate 1, pour calculer battance et érodibilité.</p><span class="src"><a href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">25K_sols_bergeracois · PIGMA</a> · <a href="https://github.com/Tristan14123/hackathon_2026/tree/main/battance/Couches_sorties">battance/</a></span></article>
+        <article class="card"><h3>Relief</h3><p>Tuiles du MNT fusionnées en un raster de 4 Go, puis pente et accumulation d'écoulement.</p><span class="src"><a href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">MNT LiDAR HD · IGN</a> · <a href="https://github.com/Tristan14123/hackathon_2026/tree/main/battance/Couches_entr%C3%A8es">bassins versants</a></span></article>
+        <article class="card"><h3>Érosivité des pluies</h3><p>Facteur R de RUSLE, publié en 2015 à 500 m, reprojeté en Lambert-93, rééchantillonné à 5 m, normalisé de 0 à 1 puis classé en cinq niveaux.</p><span class="src"><a href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">ESDAC · JRC · Panagos et al. 2015</a></span></article>
+        <article class="card"><h3>Enjeux exposés</h3><p>Bâtiments, routes et cours d'eau croisés avec le raster d'accumulation.</p><span class="src"><a href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf">OpenStreetMap</a> · <a href="https://github.com/Tristan14123/hackathon_2026/blob/main/Carte2_accumulation_bergeracois.png">carte d'accumulation</a></span></article>
+      </div>
+      <div class="limits">
+        <h3>Limites à garder en tête</h3>
+        <div class="prose">
+          <p>Le raster fusionné du MNT pèse 4 Go, ce qui a imposé de réduire la résolution pour traiter la zone. Plusieurs méthodes existent pour déduire l'accumulation d'eau du MNT. Les nomenclatures d'occupation du sol sont simplifiées, certaines surfaces agricoles restent à préciser, et la rasterisation fait perdre un peu de précision. Les données sols manquent sur la plaine de Bergerac.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="depot">
+    <div class="in">
+      <div class="head">
+        <p class="eyebrow">Le dépôt</p>
+        <h2>Ce que contient hackathon_2026</h2>
+        <p>Chaque carte ouvre le fichier correspondant sur GitHub.</p>
+      </div>
+      <div class="files">
+        <a class="file" href="https://github.com/Tristan14123/hackathon_2026/blob/main/README.md"><code>README.md</code><span>Présentation du défi, des deux livrables et des équipes.</span></a>
+        <a class="file" href="https://github.com/Tristan14123/hackathon_2026/blob/main/B-M%C3%A9thodologie%20hackathon.pdf"><code>B-Méthodologie hackathon.pdf</code><span>La méthode pas à pas : occupation du sol, sols, relief, érosivité, aléa, accumulation.</span></a>
+        <a class="file" href="https://github.com/Tristan14123/hackathon_2026/blob/main/Defi_erosion_hydrique_Hackathon_Geodatalab_2026_V2%20(1).pdf"><code>Defi_erosion_hydrique_…_V2 (1).pdf</code><span>L'énoncé du défi : objectifs, étapes, outils et données fournies.</span></a>
+        <a class="file" href="https://github.com/Tristan14123/hackathon_2026/tree/main/Biblio_Erosion_hydrique"><code>Biblio_Erosion_hydrique/</code><span>Cinq références : Lemercier (IGCS 2021), Le Bissonnais et al. sur l'érosion en France, le Guide érosion, Wischmeier et Smith (1978) et un extrait de Baize et al. (2018).</span></a>
+        <a class="file" href="https://github.com/Tristan14123/hackathon_2026/tree/main/battance"><code>battance/</code><span>Bassins versants de l'étude, jointure sols de la battance au 1/25 000 en GeoPackage et cartes de battance et d'érodibilité.</span></a>
+        <a class="file" href="https://github.com/Tristan14123/hackathon_2026/tree/main/styles%20ocs"><code>styles ocs/</code><span>Deux styles QGIS (.qml) pour l'occupation du sol et son niveau de risque.</span></a>
+        <a class="file" href="https://github.com/Tristan14123/hackathon_2026/blob/main/Carte2_accumulation_bergeracois.png"><code>Carte2_accumulation_bergeracois.png</code><span>La carte des zones d'accumulation et des bâtiments exposés, en haute définition.</span></a>
+        <a class="file" href="https://github.com/Tristan14123/hackathon_2026/blob/main/carte_occ_sol.png"><code>carte_occ_sol.png</code><span>La carte d'occupation du sol du Bergeracois, en haute définition.</span></a>
+      </div>
+      <h3 class="sub">Références bibliographiques</h3>
+      <div class="refs">
+        <a href="https://github.com/Tristan14123/hackathon_2026/blob/main/Biblio_Erosion_hydrique/9_IGCS_2021_B_Lemercier_Erosion.pdf">Lemercier, IGCS 2021</a>
+        <a href="https://github.com/Tristan14123/hackathon_2026/blob/main/Biblio_Erosion_hydrique/Bissonnais%20et%20al.%20-%20L'EROSION%20HYDRIQUE%20DES%20SOLS%20EN%20FRANCE.pdf">Le Bissonnais et al., l'érosion hydrique des sols en France</a>
+        <a href="https://github.com/Tristan14123/hackathon_2026/blob/main/Biblio_Erosion_hydrique/Guide-erosion.pdf">Guide érosion</a>
+        <a href="https://github.com/Tristan14123/hackathon_2026/blob/main/Biblio_Erosion_hydrique/Wischmeier_Smith_1978.pdf">Wischmeier et Smith, 1978</a>
+        <a href="https://github.com/Tristan14123/hackathon_2026/blob/main/Biblio_Erosion_hydrique/extract_Baize_et_al_2018.docx">Baize et al., 2018 (extrait)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="equipe">
+    <div class="in">
+      <div class="head">
+        <p class="eyebrow">L'équipe</p>
+        <h2>Équipe B, site de Toulouse</h2>
+      </div>
+      <div class="team">
+        <article class="card">
+          <span class="org">IDGEO</span>
+          <ul><li>Cloé Barateau</li><li>Tristan Vachaudez</li><li>Chafii Abdi Ahmed</li></ul>
+        </article>
+        <article class="card">
+          <span class="org">AgroParisTech</span>
+          <ul><li>Mahad Ahmed-Abdallah</li><li>Aude Dupin</li><li>Aziz Nabine</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <p>Travail réalisé lors de la 2e édition du Hackathon Geodatalab, défi « Sensibilité des sols à l'érosion hydrique et risques associés ». Méthode adaptée du modèle MESALES.</p>
+    <p>
+      <a href="https://github.com/Tristan14123/hackathon_2026">Dépôt GitHub</a> ·
+      <a href="https://www.crige-paca.org/hackathon-geodatalab-2026-48h-pour-faire-parler-le-sol/">Hackathon Geodatalab 2026</a> ·
+      <a href="https://www.sciencedirect.com/science/article/pii/S0264837715001611">Référence scientifique</a>
+    </p>
+  </div>
+</footer>

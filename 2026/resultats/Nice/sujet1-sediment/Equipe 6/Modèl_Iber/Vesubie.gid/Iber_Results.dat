@@ -1,0 +1,21 @@
+       1    Depth
+       1    Velocity 
+       1    Specific_Discharge
+       1    Water_Elevation
+       1    Froude_Number
+       0    Local_Time_Step
+       0    Manning_Coefficient
+       1    Critical_Diameter
+       1    Maximum_Depth
+       1    Maximum_Velocity
+       1    Maximum_Spec_Discharge
+       1    Maximum_Water_Elev
+       0    Maximum_Local_Time_Step
+       1    Maximum_Critical_Diameter
+       0    Hazard RD9/2008
+       0    Hazard ACA2003
+       0    Depth_vector
+       1    Bed_Shear_Stress
+       1    Maximum_Bed_Shear_Stress
+       1    Energy
+       1    Streamlines

@@ -1,0 +1,24 @@
+﻿code_OSO;classe_OSO;id;class_Names
+1;Bâti dense;1;single_buildings
+2;Bâti diffus;1;single_buildings
+3;Zones ind. et com.;3;concrete
+4;Routes;2;infrastructure
+5;Colza;10;dense_vegetation
+6;Céréales à paille;10;dense_vegetation
+7;Protéagineux;10;dense_vegetation
+8;Soja;10;dense_vegetation
+9;Tournesol;10;dense_vegetation
+10;Maïs;10;dense_vegetation
+11;Riz;10;dense_vegetation
+12;Tubercules / racines;10;dense_vegetation
+13;Prairies;10;dense_vegetation
+14;Vergers;9;trees
+15;Vignes;8;brushland
+16;Forêts de feuillus;7;forest
+17;Forêts de conifères;7;forest
+18;Pelouses;10;dense_vegetation
+19;Landes ligneuses;8;brushland
+20;Surfaces minérales;4;sand/clay
+21;Plages et dunes;4;sand/clay
+22;Glaciers ou neiges;6;unclassified
+23;Eau;5;river
