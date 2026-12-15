@@ -12,11 +12,11 @@ Un livrable d'exception, articulé autour d'un **indicateur d'adaptation des ess
 
 | Production | Lien |
 |---|---|
-| 🖱️ **Carte interactive** | [Carte_interactive_Defi2.html](./Equipe%204%20%F0%9F%90%90/Defi2_Aix_livrable/Carte_interactive_Defi2.html) — double-cliquez pour l'ouvrir dans un navigateur |
-| 📄 Synthèse méthode & résultats (4 p.) | [Synthese_methode.pdf](./Equipe%204%20%F0%9F%90%90/Defi2_Aix_livrable/Synthese_methode.pdf) |
-| 📄 Diaporama de présentation | [diapo_methode.pdf](./Equipe%204%20%F0%9F%90%90/Defi2_Aix_livrable/diapo_methode.pdf) |
-| 🛰️ **Projet QGIS** (52 couches, 10 mises en page, EPSG:2154) | [dossier Projet_QGIS](./Equipe%204%20%F0%9F%90%90/Defi2_Aix_livrable/Projet_QGIS) |
-| 📖 Mode d'emploi & limites | [readme de l'équipe](./Equipe%204%20%F0%9F%90%90/Defi2_Aix_livrable/readme.md.txt) |
+| 🖱️ **Carte interactive** | [Carte_interactive_Defi2.html](./Carte_interactive_Defi2.html) — double-cliquez pour l'ouvrir dans un navigateur |
+| 📄 Synthèse méthode & résultats (4 p.) | [Synthese_methode.pdf](./Synthese_methode.pdf) |
+| 📄 Diaporama de présentation | [diapo_methode.pdf](./diapo_methode.pdf) |
+| 🛰️ **Projet QGIS** (52 couches, 10 mises en page, EPSG:2154) | [dossier Projet_QGIS](./Projet_QGIS) |
+| 📖 Mode d'emploi & limites | [readme de l'équipe](./readme.md.txt) |
 
 > 💡 **Pour aller plus loin :** ouvrir `projet_adaptation_essences_06.qgz` avec QGIS (décompresser tout le dossier au préalable, les chemins sont relatifs). L'indicateur principal se trouve dans `03_resultats/indicateur_homogene_100m/`.
 

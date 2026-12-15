@@ -1,6 +1,6 @@
 # 🏆 Résultats du Hackathon Geodatalab 2026
 
-Bienvenue sur la page de valorisation des productions des étudiants du **Hackathon Geodatalab 2026**, organisé par le [CRIGE PACA](https://www.crige-paca.fr).
+Bienvenue sur la page de valorisation des productions des étudiants du **Hackathon Geodatalab 2026**.
 
 Pendant **48 heures**, les équipes étudiantes ont travaillé sur des défis de **géomatique, de données environnementales et de science ouverte** : forêt, sols, eau, érosion, carbone, aménagement durable…
 
@@ -26,9 +26,6 @@ Chaque page de défi présente, **équipe par équipe** :
 
 > 💡 Les liens relatifs fonctionnent à la fois sur GitHub et sur le site GitHub Pages du dépôt.
 
-## 📚 Données du Hackathon
-
-Ce dépôt sert également de diffusion des **données fournies aux étudiants** dans le cadre du Hackathon Geodatalab 2026. Retrouvez toutes les informations relatives à l'évènement sur la page publique de l'évènement !
 
 ---
 

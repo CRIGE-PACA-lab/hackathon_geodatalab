@@ -4,8 +4,6 @@
 
 ## 🎓 Équipe 7 — Carte & présentations FR/EN
 
-![Carte du canal de la Roche](./Equipe%207/canal%20de%20la%20roche.png)
-
 | Production | Lien |
 |---|---|
 | 🗺️ Carte | [canal de la roche.png](./Equipe%207/canal%20de%20la%20roche.png) |

@@ -6,10 +6,10 @@
 
 | Production | Lien |
 |---|---|
+| 💻 Dépôt GitHub de l'équipe | [Depôt](./Equipe%20D/hackathon) |
 | 📄 Rapport | [GD_Toulouse_Hackathon_2026.pdf](./Equipe%20D/GD_Toulouse_Hackathon_2026.pdf) |
-| 💻 Dépôt GitHub de l'équipe | https://github.com/MarquesRobin/hackathon/ |
 
-## 🥇 Équipe E — Méthode, présentations et application web
+## 🎓 Équipe E — Méthode, présentations et application web
 
 Un ensemble très complet : méthode de calcul du stock de carbone, présentations, et une **application web avec fiches communales**.
 
