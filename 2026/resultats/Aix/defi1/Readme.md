@@ -17,7 +17,7 @@ Un défi au cœur des enjeux forestiers régionaux : cartographier et comprendre
 
 ## 🎓 Équipe 2 — Site web interactif « Pin sylvestre 06 »
 
-Une véritable application web complète, réalisée avec **Leaflet** et **Chart.js**, présentant :
+Une véritable application web complète présentant :
 
 - les facteurs du dépérissement (comment et pourquoi) ;
 - les **zones vulnérables aujourd'hui et en 2050** (scénarios climatiques SSP 245 / SSP 585) ;
@@ -31,8 +31,6 @@ Les cartes de risque (projection actuelle, deltas 2050) et le tableau d'aide à 
 | 🖱️ Site interactif complet | [ouvrir le site](./Equipe%202/index.html) |
 | 📖 Documentation du projet | [README de l'équipe](./Equipe%202/README.md) |
 | 🗂️ Données (cartes, communes, CSV) | [dossier data](https://github.com/CRIGE-PACA-lab/hackathon_geodatalab/tree/main/2026/resultats/Aix/defi1/Equipe%202/data) |
-
-**Équipe :** BOUKHARI Moundir, BENARBA Abdelbaki, DAHDOUH Haroun, ABID Sofia, TITI Achour Lyes, AISSANI Mylene, DIOUF Ndeye mama, BOKO Lucia.
 
 > ⚠️ Le dossier contient un fichier `.nojekyll` : si le site ne s'affiche pas sur GitHub Pages, téléchargez le dossier Equipe 2 depuis GitHub et ouvrez `index.html` en local (le site fonctionne hors ligne, seul le fond satellite nécessite internet).
 

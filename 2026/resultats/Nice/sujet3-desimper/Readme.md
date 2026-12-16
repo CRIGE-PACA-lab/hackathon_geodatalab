@@ -6,8 +6,6 @@ Comment rendre à la terre un site artificialisé : localiser les zones désimpe
 
 ## 🎓 Équipe 1 — Analyse & résultat final
 
-![Résultat final de l'Équipe 1](./Equipe%201/final%20result.JPG)
-
 | Production | Lien |
 |---|---|
 | 📄 Présentation | [PPT_hackaton_groupe1.pdf](./Equipe%201/PPT_hackaton_groupe1.pdf) |

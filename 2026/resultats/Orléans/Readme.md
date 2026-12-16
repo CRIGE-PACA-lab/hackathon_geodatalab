@@ -1,4 +1,4 @@
-# 🌉 Site d'Orléans — Hackathon Geodatalab 2026
+# 🌉 Site d'Orléans — Sol-Decision : l’APP qui décortique le sol du Loiret
 
 | Équipe | Production |
 |---|---|

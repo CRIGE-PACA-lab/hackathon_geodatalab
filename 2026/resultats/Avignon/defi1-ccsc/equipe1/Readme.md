@@ -2,7 +2,7 @@
 
 ---
 
-## 🎓 Équipe 1 — Dossier complet
+## 🎓 Équipe 1 — Quand et où appliquer la gestion différenciée ? Vers un outil de priorisation des interventions sur les espaces verts dans la Communauté d’Agglomération des Sorgues du Comtat.
 
 | Production | Lien |
 |---|---|

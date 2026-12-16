@@ -1,4 +1,4 @@
-# 🏰 Site de Tours — Hackathon Geodatalab 2026
+# 🏰 Site de Tours — Changement climatique : quel impact sur la recharge des nappes d’eau souterraines ?
 
 | Équipe | Production |
 |---|---|

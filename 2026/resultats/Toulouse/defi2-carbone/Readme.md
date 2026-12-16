@@ -11,8 +11,6 @@
 
 ## 🎓 Équipe E — Méthode, présentations et application web
 
-Un ensemble très complet : méthode de calcul du stock de carbone, présentations, et une **application web avec fiches communales**.
-
 | Production | Lien |
 |---|---|
 | 📄 Présentation principale (AUAT / Sicoval) | [defi_auat_sicoval_PRES.pdf](./Equipe%20E/defi_auat_sicoval_PRES.pdf) |

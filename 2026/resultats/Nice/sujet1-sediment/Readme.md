@@ -17,9 +17,7 @@ Un sujet au croisement de l'hydrogéomorphologie et de la gestion des risques : 
 | 📄 Présentation 10 min (avec son) | [Hackathon_Group5 10 min](./Equipe%205/Hackathon_Group5%2010%20min%20%28diaporama%20to%20listen%20the%20sound%29.pdf) |
 | 📄 Pitch 3 min (EN) | [Hackathon_Group5_3min_EN](./Equipe%205/Hackathon_Group5_3min_EN%20–%20Copie.pdf) |
 
-## 🥇 Équipe 6 — Modélisation hydraulique Iber + projet QGIS
-
-Le livrable le plus technique du sujet : un couplage **QGIS / modèle hydraulique Iber**, avec l'ensemble des données d'entrée et des couches créées.
+## 🎓 Équipe 6 — Modélisation hydraulique Iber + projet QGIS
 
 | Production | Lien |
 |---|---|
