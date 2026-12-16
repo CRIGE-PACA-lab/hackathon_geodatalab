@@ -1,6 +1,10 @@
 # 🌊 Sujet 1 — Connectivité sédimentaire, Vallée de la Vésubie
 
-Un sujet au croisement de l'hydrogéomorphologie et de la gestion des risques : comprendre et modéliser les transferts sédimentaires dans la vallée de la Vésubie.
+*« Des versants aux rivières : cartographier la connectivité sédimentaire »* — site de Nice (Vallée de la Vésubie, Métropole Nice Côte d'Azur).
+
+> 🧩 **Le défi en bref.** Dans les vallées montagneuses des Alpes-Maritimes, les pluies intenses mobilisent sols et sédiments, mais tous n'atteignent pas les cours d'eau : la **connectivité sédimentaire** dépend de la configuration du terrain. Après la tempête Alex (octobre 2020), les équipes devaient identifier, de façon prospective, les secteurs présentant le plus fort potentiel de connexion versants-rivières : sélectionner des géodonnées pertinentes, construire une méthode reproductible de cartographie (connectivité faible / moyenne / forte) et confronter leur approche simplifiée à celle de Martini et al. (2025).
+>
+> 📄 [Page officielle du défi](https://crige-paca.notion.site/Des-versants-aux-rivi-res-cartographier-la-connectivit-s-dimentaire-3f8323dac5b980e58789c48089a319bb) · [Page de l'événement](https://crige-paca.notion.site/HACKATHON-GEODATALAB-2026-48h-pour-faire-parler-le-sol-421323dac5b980979a2afd9768572d1a#425323dac5b980ec8267d9c6d5080782)
 
 ---
 

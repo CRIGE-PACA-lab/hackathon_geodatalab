@@ -2,7 +2,9 @@
 
 **Proposé par les Communes forestières et l'Observatoire régional de la forêt et du bois (ORFB)** — site d'Aix-en-Provence.
 
-Un défi au cœur des enjeux forestiers régionaux : cartographier et comprendre le dépérissement du pin sylvestre, identifier les facteurs explicatifs (climat, sols, pratiques sylvicoles) et anticiper les zones vulnérables.
+> 🧩 **Le défi en bref.** La région PACA est l'une des plus boisées de France (~53 % du territoire), mais ses forêts méditerranéennes subissent un stress hydrique croissant. À partir des données pédologiques et climatiques, les équipes devaient caractériser les facteurs associés au dépérissement du pin sylvestre dans les Alpes-Maritimes, cartographier les zones forestières vulnérables et estimer les volumes de bois affectés.
+>
+> 📄 [Page officielle du défi](https://crige-paca.notion.site/Liens-entre-les-caract-ristiques-des-sols-et-d-p-rissement-des-peuplements-forestiers-dans-un-contex-8c6323dac5b98264bf1f01bd16de30e9) · [Page de l'événement](https://crige-paca.notion.site/HACKATHON-GEODATALAB-2026-48h-pour-faire-parler-le-sol-421323dac5b980979a2afd9768572d1a#425323dac5b980ec8267d9c6d5080782)
 
 ---
 

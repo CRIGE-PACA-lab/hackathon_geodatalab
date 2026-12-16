@@ -1,6 +1,10 @@
 # 🌱 Sujet 3 — Désimperméabilisation d'un site urbain
 
-Comment rendre à la terre un site artificialisé : localiser les zones désimperméabilisables, analyser l'occupation du sol et intégrer les contraintes de sécurité.
+*« Nice 2050 : où désimperméabiliser les sols pour mieux gérer l'eau ? »* — site de Nice (Basse vallée du Var ; campus Valrose et Trotabas).
+
+> 🧩 **Le défi en bref.** Face à l'artificialisation des sols, la désimperméabilisation est un levier majeur pour la gestion de l'eau, la recharge des nappes et l'adaptation au changement climatique. Sur des secteurs prioritaires (zone inondable de la Basse vallée du Var, campus Valrose-Trotabas aux réseaux unitaires), les équipes devaient localiser les zones désimperméabilisables, analyser l'occupation du sol et intégrer les contraintes techniques et de sécurité pour prioriser les actions.
+>
+> 📄 [Page officielle du défi](https://app.notion.com/p/422323dac5b9809bae70dd89265af2a4) · [Page de l'événement](https://crige-paca.notion.site/HACKATHON-GEODATALAB-2026-48h-pour-faire-parler-le-sol-421323dac5b980979a2afd9768572d1a#425323dac5b980ec8267d9c6d5080782)
 
 ---
 

@@ -1,5 +1,11 @@
 # 🌾 Défi 1 — Érosion hydrique des sols, le Bergeracois
 
+*« Sensibilité des sols à l'érosion hydrique et risques associés »* — site de Toulouse (Bergeracois, Nouvelle-Aquitaine).
+
+> 🧩 **Le défi en bref.** À l'échelle de la Nouvelle-Aquitaine et du Bergeracois, les équipes devaient produire une **cartographie des secteurs les plus sensibles à l'érosion hydrique** en croisant sol, occupation du sol, topographie et climat (dont les épisodes méditerranéens et cévenols), puis une **cartographie des zones d'accumulation des ruissellements** localisant les risques d'endommagement des infrastructures et écosystèmes. Une analyse prospective sous changement climatique et un module de simulation des changements de pratiques étaient attendus en prolongement.
+>
+> 📄 [Page officielle du défi](https://crige-paca.notion.site/Sensibilit-des-sols-l-rosion-hydrique-et-risques-associ-s-946323dac5b98230931681350c444a84) · [Page de l'événement](https://crige-paca.notion.site/HACKATHON-GEODATALAB-2026-48h-pour-faire-parler-le-sol-421323dac5b980979a2afd9768572d1a#425323dac5b980ec8267d9c6d5080782)
+
 ---
 
 ## 🎓 Équipe A — Dashboard web « impact des haies »

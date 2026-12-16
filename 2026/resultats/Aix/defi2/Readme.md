@@ -2,7 +2,9 @@
 
 **Proposé par les Communes forestières PACA** — site d'Aix-en-Provence.
 
-La suite logique du défi 1 : à partir de l'analyse du milieu (climat, sols, altitude), identifier les **essences candidates** pour régénérer les peuplements dépérissants.
+> 🧩 **Le défi en bref.** Face à la hausse des températures et aux sécheresses plus fréquentes et plus intenses, la suite logique du défi n°1 : à partir des caractéristiques pédologiques, topographiques et climatiques — actuelles et futures — cartographier les essences potentiellement adaptées à la régénération des peuplements de pin sylvestre dépérissants, afin d'accompagner les territoires dans leurs choix de gestion forestière.
+>
+> 📄 [Page officielle du défi](https://crige-paca.notion.site/Adaptation-des-for-ts-au-changement-climatique-quelles-essences-privil-gier-pour-renouveler-les-pe-41a323dac5b980648626dddee7bdf439) · [Page de l'événement](https://crige-paca.notion.site/HACKATHON-GEODATALAB-2026-48h-pour-faire-parler-le-sol-421323dac5b980979a2afd9768572d1a#425323dac5b980ec8267d9c6d5080782)
 
 ---
 

@@ -1,5 +1,11 @@
 # 🏞️ Sujet 2 — Canal de la Roche, Valdeblore
 
+*« Canal de la Roche Valdeblore : construire un diagnostic et un système de suivi d'un canal d'irrigation traditionnel »* — site de Nice (Vallée de la Valdeblore).
+
+> 🧩 **Le défi en bref.** Les canaux d'irrigation traditionnels constituent un patrimoine hydraulique encore intégré au fonctionnement du territoire : leurs écoulements et infiltrations influencent l'humidité des sols, la végétation et les zones humides, mais peuvent aussi constituer une contrainte sur des terrains sensibles ou des infrastructures. À partir d'un socle de données complété par leurs recherches, les équipes devaient produire un **diagnostic territorial** du Canal de la Roche et proposer une **stratégie de monitoring** (quoi observer, où, comment, à quelle fréquence) réutilisable par les gestionnaires.
+>
+> 📄 [Page officielle du défi](https://crige-paca.notion.site/Canal-de-la-Roche-Valdeblore-construire-un-diagnostic-et-un-syst-me-de-suivi-d-un-canal-d-irrigati-3f7323dac5b980cdb666cf6b0f4df5ad) · [Page de l'événement](https://crige-paca.notion.site/HACKATHON-GEODATALAB-2026-48h-pour-faire-parler-le-sol-421323dac5b980979a2afd9768572d1a#425323dac5b980ec8267d9c6d5080782)
+
 ---
 
 ## 🎓 Équipe 7 — Carte & présentations FR/EN
