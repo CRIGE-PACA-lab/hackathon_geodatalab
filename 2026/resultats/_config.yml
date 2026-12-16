@@ -3,7 +3,7 @@
 title: "Hackathon Geodatalab"
 description: "48h pour faire parler le sol — Résultats et données des Hackathons Geodatalab organisés par le CRIGE PACA"
 url: "https://crige-paca-lab.github.io"
-baseurl: "/hackathon_geodatalab"
+baseurl: "/hackathon_geodatalab/2026/resultats/"
 lang: fr
 
 markdown: kramdown

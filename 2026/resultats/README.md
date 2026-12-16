@@ -5,6 +5,8 @@ Bienvenue sur la page de valorisation des productions des étudiants du **Hackat
 Le [CRIGE PACA](https://www.crige-paca.org) et son incubateur le Géodatalab organisent chaque année un **Hackathon Geodatalab**, marathon numérique inter-universités sur les géodonnées au service de la transition écologique.
 Pendant **48 heures**, les équipes étudiantes ont travaillé sur des défis de **géomatique, de données environnementales et de science ouverte** : forêt, sols, eau, érosion, carbone, aménagement durable…
 
+> 💡 En 2026, l'événement a réuni **200 étudiants** de **14 formations** sur **7 villes** (Aix, Avignon, Digne, Nice, Toulouse, Orléans, Tours) et **3 régions**, autour de **12 défis** portés par des acteurs publics et privés. Retrouvez le détail sur la [page officielle de l'événement](https://crige-paca.notion.site/HACKATHON-GEODATALAB-2026-48h-pour-faire-parler-le-sol-421323dac5b980979a2afd9768572d1a).
+
 ## 📍 Les sites participants
 
 | Site | Équipes | Production(s) remarquable(s) |

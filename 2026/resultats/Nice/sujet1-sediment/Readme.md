@@ -26,7 +26,7 @@
 | Production | Lien |
 |---|---|
 | 📄 Présentation (EN) | [Presentation_Defi3_Vesubie_EN.pdf](./Equipe%206/Presentation_Defi3_Vesubie_EN.pdf) |
-| 🛰️ Projet QGIS + couches (GeoPackage) | [Defi3_Vesubie_donnees_cartes-2](./Equipe%206/Defi3_Vesubie_donnees_cartes-2) |
+| 🛰️ Projet QGIS + couches (GeoPackage) | [Defi3_Vesubie_donnees_cartes-2](https://github.com/CRIGE-PACA-lab/hackathon_geodatalab/tree/main/2026/resultats/Nice/sujet1-sediment/Equipe%206/Defi3_Vesubie_donnees_cartes-2) |
 | 🌊 Modèle Iber complet | [Modèl_Iber](https://github.com/CRIGE-PACA-lab/hackathon_geodatalab/tree/main/2026/resultats/Nice/sujet1-sediment/Equipe%206/Mod%C3%A8l_Iber) |
 
 ---
