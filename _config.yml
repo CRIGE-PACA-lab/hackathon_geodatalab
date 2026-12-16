@@ -3,18 +3,20 @@
 title: "Hackathon Geodatalab"
 description: "48h pour faire parler le sol — Résultats et données des Hackathons Geodatalab organisés par le CRIGE PACA"
 url: "https://crige-paca-lab.github.io"
-baseurl: "/hackathon_geodatalab/2026/resultats/"
+baseurl: "/hackathon_geodatalab"
 lang: fr
 
 markdown: kramdown
 kramdown:
   syntax_highlighter_opts:
     disable: true
-    
- # Servir les README avec front matter comme index de leur dossier
-# (indispensable : sans cette option, les README stylés sont servis à /README.html)
-readme_index:
-  with_frontmatter: true
+
+# Front matter par défaut : le README racine du dépôt est stylé comme accueil
+defaults:
+  - scope:
+      path: "README.md"
+    values:
+      layout: "default"
 
 # Dossiers/fichiers techniques inutiles pour le site
 exclude:
