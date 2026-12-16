@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # 💧 Défi 1 — Irrigation — Site de Digne
 
 *« Valorisation des territoires en moyenne montagne : identifier les enjeux autour des espaces agricoles, forestiers et des types de sol, sur parcelles cultivées irriguées ou en montagne »* — site de Digne-les-Bains (département 04).

@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # 🏖️ Site de Nice — Hackathon Geodatalab 2026
 
 Trois sujets proposés autour des **risques naturels**, de la **restauration des milieux** et de l'**aménagement durable**.

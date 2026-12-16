@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # 🏛️ Site d'Avignon — Hackathon Geodatalab 2026
 
 *« Quand et où appliquer la gestion différenciée ? Vers un outil de priorisation des interventions sur les espaces verts »* — site d'Avignon.

@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # 🌧️ Site de Toulouse — Hackathon Geodatalab 2026
 
 Deux défis sur la thématique **sols & climat**.

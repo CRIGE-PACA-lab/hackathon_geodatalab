@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # 🌱 Défi 2 — Quelles essences pour régénérer les pins sylvestres dépérissants des Alpes-Maritimes ?
 
 **Proposé par les Communes forestières PACA** — site d'Aix-en-Provence.

@@ -1,0 +1,269 @@
+/* ============================================================
+   Hackathon Geodatalab — charte graphique 2026
+   Palette issue de la page officielle de l'événement :
+   vert (#8BC34A / #33691E), marron (#795548),
+   ambre (#FFC107), orange (#FF9800), fond papier (#FDFBF7)
+   ============================================================ */
+:root {
+  --vert: #8BC34A;
+  --vert-fonce: #557A2B;
+  --vert-tres-fonce: #33691E;
+  --brun: #795548;
+  --brun-clair: #A1887F;
+  --ambre: #FFC107;
+  --orange: #FF9800;
+  --jaune-pale: #FFF9C4;
+  --fond: #FDFBF7;
+  --carte: #FFFFFF;
+  --texte: #2B2721;
+  --texte-2: #6D675D;
+  --bordure: #E8E2D6;
+  --ombre: 0 2px 10px rgba(60, 50, 30, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.conteneur {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  background: var(--vert-fonce);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus { left: 0; color: #fff; }
+
+/* ---------- Bandeau ---------- */
+.bandeau {
+  background: linear-gradient(135deg, var(--vert-fonce), var(--vert-tres-fonce));
+  color: #fff;
+  box-shadow: var(--ombre);
+}
+.bandeau-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: inherit;
+}
+.marque-emoji {
+  font-size: 1.8rem;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 0.3rem 0.45rem;
+}
+.marque-texte { display: flex; flex-direction: column; line-height: 1.15; }
+.marque-texte strong { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.01em; }
+.marque-texte small { font-size: 0.72rem; opacity: 0.85; font-weight: 500; }
+
+.nav-principale { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.nav-principale a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+.nav-principale a:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ---------- Hero ---------- */
+.hero {
+  background:
+    radial-gradient(1200px 300px at 80% -60%, rgba(255, 193, 7, 0.35), transparent 60%),
+    radial-gradient(900px 260px at 10% -80%, rgba(255, 152, 0, 0.22), transparent 60%),
+    linear-gradient(180deg, rgba(139, 195, 74, 0.16), transparent);
+  border-bottom: 1px solid var(--bordure);
+  padding: 1.6rem 0 1.4rem;
+}
+.hero-surtitre {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brun);
+}
+.hero-titre {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: var(--vert-tres-fonce);
+}
+.hero-titre .vert { color: var(--vert); }
+
+/* ---------- Contenu ---------- */
+main { padding: 1.75rem 1.25rem 3rem; }
+main.conteneur { padding-left: 0; padding-right: 0; }
+
+main h1 {
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  font-weight: 800;
+  color: var(--vert-tres-fonce);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 4px solid var(--vert);
+  display: inline-block;
+}
+
+main h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--brun);
+  margin: 2.2rem 0 0.9rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--jaune-pale);
+  border-left: 5px solid var(--ambre);
+  border-radius: 0 8px 8px 0;
+}
+
+main h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--vert-fonce);
+  margin: 1.6rem 0 0.6rem;
+}
+
+main h4 { color: var(--brun); margin: 1.2rem 0 0.5rem; }
+
+main p { margin: 0.7rem 0; }
+
+main a { color: var(--vert-fonce); font-weight: 600; }
+main a:hover { color: var(--vert-tres-fonce); text-decoration-thickness: 2px; }
+
+main em { color: var(--brun); }
+
+/* Callouts : les blocs citation deviennent des encadrés colorés façon Notion */
+main blockquote {
+  margin: 1.1rem 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-left: 6px solid var(--vert);
+  border-radius: 10px;
+  box-shadow: var(--ombre);
+}
+main blockquote p { margin: 0.4rem 0; }
+main blockquote > p:first-child strong:first-child { color: var(--vert-tres-fonce); }
+
+/* Tableaux : très utilisés pour lister les productions */
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1rem 0;
+  background: var(--carte);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--ombre);
+  font-size: 0.92rem;
+}
+main th {
+  background: var(--brun);
+  color: #fff;
+  text-align: left;
+  font-weight: 700;
+  padding: 0.6rem 0.8rem;
+}
+main td {
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid var(--bordure);
+  vertical-align: top;
+}
+main tbody tr:nth-child(even) { background: #FBF7EE; }
+main tbody tr:hover { background: var(--jaune-pale); }
+
+/* Listes à puces */
+main ul { padding-left: 1.3rem; }
+main li { margin: 0.3rem 0; }
+main li::marker { color: var(--vert-fonce); }
+
+/* Images (cartes, captures) */
+main img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--bordure);
+  box-shadow: var(--ombre);
+  margin: 0.5rem 0;
+}
+
+/* Code */
+main code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #F1EBDD;
+  color: var(--brun);
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  font-size: 0.88em;
+}
+main pre {
+  background: #2B2721;
+  color: #F5EFE2;
+  padding: 1rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+}
+main pre code { background: none; color: inherit; padding: 0; }
+
+/* Séparateurs */
+main hr {
+  border: none;
+  border-top: 2px dashed var(--bordure);
+  margin: 2rem 0;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  background: var(--brun);
+  color: #F3EDE4;
+  padding: 1.6rem 0 2rem;
+  margin-top: 2rem;
+}
+.pied a { color: #FFE082; text-decoration: none; font-weight: 600; }
+.pied a:hover { text-decoration: underline; }
+.pied p { margin: 0.4rem 0; font-size: 0.88rem; }
+.pied-logos strong { color: #fff; }
+.pied .sep { opacity: 0.6; margin: 0 0.3rem; }
+.pied-licence { opacity: 0.8; font-size: 0.78rem !important; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .bandeau-inner { flex-direction: column; align-items: flex-start; }
+  .hero { padding-top: 1.2rem; }
+  main table { display: block; overflow-x: auto; }
+}
+
+/* ---------- Impression ---------- */
+@media print {
+  .bandeau, .hero, .pied, .nav-principale { display: none; }
+  body { background: #fff; }
+}

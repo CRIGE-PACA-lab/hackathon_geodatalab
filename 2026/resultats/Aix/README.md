@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # 🌊 Site d'Aix-en-Provence — Hackathon Geodatalab 2026
 
 Deux défis proposés avec les **Communes forestières et l'Observatoire régional de la forêt et du bois (ORFB)** autour du dépérissement du pin sylvestre.

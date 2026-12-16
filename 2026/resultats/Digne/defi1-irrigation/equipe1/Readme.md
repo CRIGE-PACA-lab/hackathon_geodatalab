@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # 💧 Défi 1 — Irrigation — Site de Digne
 
 ---

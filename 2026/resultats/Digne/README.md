@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # 🌲 Site de Digne-les-Bains — Hackathon Geodatalab 2026
 
 Deux défis autour de la gestion de l'eau et des sols forestiers.

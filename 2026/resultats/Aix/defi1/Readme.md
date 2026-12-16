@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # 🌲 Défi 1 — Le dépérissement du pin sylvestre dans les Alpes-Maritimes
 
 **Proposé par les Communes forestières et l'Observatoire régional de la forêt et du bois (ORFB)** — site d'Aix-en-Provence.

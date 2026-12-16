@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # 🌉 Site d'Orléans 
 
 *« Sol-Decision : l'APP qui décortique le sol du Loiret »* — site d'Orléans, toutes les communes du Loiret.

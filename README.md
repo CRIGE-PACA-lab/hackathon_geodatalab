@@ -1,5 +1,13 @@
+---
+layout: default
+---
 # Plateforme des données et résultats des Hackathons Geodatalab
 
-[Résultats du Hackathon Geodatalab 2025](https://crige-paca-lab.github.io/hackathon_geodatalab/2025/resultats/)
+Le [CRIGE PACA](https://www.crige-paca.org) et son incubateur le Géodatalab organisent chaque année un **Hackathon Geodatalab**, marathon numérique inter-universités sur les géodonnées au service de la transition écologique.
 
-[Résultats du Hackathon Geodatalab 2026](https://crige-paca-lab.github.io/hackathon_geodatalab/2026/resultats/)
+| Édition | Thématique | Lien |
+|---|---|---|
+| 🥈 2025 | 1ʳᵉ édition | [Résultats du Hackathon Geodatalab 2025](./2025/resultats/) |
+| 🪨 2026 | 48h pour faire parler le sol (données Sols) | [Données du Hackathon Geodatalab 2026](./2026/) |
+
+> 💡 En 2026, l'événement a réuni **200 étudiants** de **14 formations** sur **7 villes** (Aix, Avignon, Digne, Nice, Toulouse, Orléans, Tours) et **3 régions**, autour de **12 défis** portés par des acteurs publics et privés. Retrouvez le détail sur la [page officielle de l'événement](https://crige-paca.notion.site/HACKATHON-GEODATALAB-2026-48h-pour-faire-parler-le-sol-421323dac5b980979a2afd9768572d1a).
