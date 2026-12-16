@@ -1,6 +1,3 @@
----
-layout: default
----
 # Plateforme des données et résultats des Hackathons Geodatalab
 
 Le [CRIGE PACA](https://www.crige-paca.org) et son incubateur le Géodatalab organisent chaque année un **Hackathon Geodatalab**, marathon numérique inter-universités sur les géodonnées au service de la transition écologique.

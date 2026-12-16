@@ -1,7 +1,3 @@
----
-layout: default
----
-
 # 🌍 Défi 2 — Stock de carbone des sols
 
 *« Impact des changements d'usage des sols sur les stocks de carbone d'un territoire »* — site de Toulouse (Le Sicoval, communauté d'agglomération au Sud-Est de Toulouse).

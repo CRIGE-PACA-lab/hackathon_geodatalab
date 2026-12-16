@@ -1,7 +1,3 @@
----
-layout: default
----
-
 # 🏰 Site de Tours — Changement climatique : quel impact sur la recharge des nappes d’eau souterraines ?
 
 *« Changement climatique : quel impact sur la recharge des nappes d'eau souterraines ? »* — site de Tours (département d'Indre-et-Loire).

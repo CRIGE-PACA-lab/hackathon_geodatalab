@@ -1,7 +1,3 @@
----
-layout: default
----
-
 # 🌾 Défi 1 — Érosion hydrique des sols, le Bergeracois
 
 *« Sensibilité des sols à l'érosion hydrique et risques associés »* — site de Toulouse (Bergeracois, Nouvelle-Aquitaine).

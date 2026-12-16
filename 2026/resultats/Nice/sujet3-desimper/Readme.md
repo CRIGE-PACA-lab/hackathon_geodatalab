@@ -1,7 +1,3 @@
----
-layout: default
----
-
 # 🌱 Sujet 3 — Désimperméabilisation d'un site urbain
 
 *« Nice 2050 : où désimperméabiliser les sols pour mieux gérer l'eau ? »* — site de Nice (Basse vallée du Var ; campus Valrose et Trotabas).

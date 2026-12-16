@@ -1,7 +1,3 @@
----
-layout: default
----
-
 # 🏞️ Sujet 2 — Canal de la Roche, Valdeblore
 
 *« Canal de la Roche Valdeblore : construire un diagnostic et un système de suivi d'un canal d'irrigation traditionnel »* — site de Nice (Vallée de la Valdeblore).

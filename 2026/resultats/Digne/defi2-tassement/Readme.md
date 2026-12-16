@@ -1,7 +1,3 @@
----
-layout: default
----
-
 # 🌍 Défi 2 — Impacts sur les sols de la circulation des engins sur les chemins d’accès — Site de Digne
 
 *« Valorisation des espaces forestiers en moyenne montagne ou en montagne : impacts sur les sols de la circulation des engins sur les chemins d'accès »* — site de Digne-les-Bains (département 04, Vallon du Laverq).

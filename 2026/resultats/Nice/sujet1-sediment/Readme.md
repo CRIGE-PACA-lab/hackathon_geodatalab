@@ -1,7 +1,3 @@
----
-layout: default
----
-
 # 🌊 Sujet 1 — Connectivité sédimentaire, Vallée de la Vésubie
 
 *« Des versants aux rivières : cartographier la connectivité sédimentaire »* — site de Nice (Vallée de la Vésubie, Métropole Nice Côte d'Azur).

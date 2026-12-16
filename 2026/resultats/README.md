@@ -1,7 +1,3 @@
----
-layout: default
----
-
 # 🏆 Résultats du Hackathon Geodatalab 2026
 
 Bienvenue sur la page de valorisation des productions des étudiants du **Hackathon Geodatalab 2026**.
