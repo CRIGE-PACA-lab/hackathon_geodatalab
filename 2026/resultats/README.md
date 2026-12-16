@@ -9,22 +9,22 @@ Pendant **48 heures**, les équipes étudiantes ont travaillé sur des défis de
 
 ## 📍 Les sites participants
 
-| Site | Équipes | Production(s) remarquable(s) |
+| Site | Équipes | 
 |---|---|---|
-| [🌊 Aix](./Aix/README.md) | 4 | Site web interactif sur le dépérissement du pin sylvestre, carte interactive, projet QGIS complet |
-| [🏛️ Avignon](./Avignon/README.md) | 1 | Dossier méthodologique complet |
-| [🌲 Digne](./Digne/README.md) | 4 | Carte interactive de webmapping, dossiers techniques |
-| [🏖️ Nice](./Nice/README.md) | 9 | Modèle hydraulique Iber, cartes interactives, analyses spatiales |
-| [🌉 Orléans](./Orléans/Readme.md) | 2 | Présentations détaillées |
-| [🌧️ Toulouse](./Toulouse/README.md) | 5 | Dashboards web, cartes interactives, dépôts GitHub |
-| [🏰 Tours](./Tours/Readme.md) | 2 | Présentation de l'équipe lauréate |
+| [🌊 Aix](./Aix/README.md) | 4 | 
+| [🏛️ Avignon](./Avignon/README.md) | 1 | 
+| [🌲 Digne](./Digne/README.md) | 4 | 
+| [🏖️ Nice](./Nice/README.md) | 9 | 
+| [🌉 Orléans](./Orléans/Readme.md) | 2 | 
+| [🌧️ Toulouse](./Toulouse/README.md) | 5 | 
+| [🏰 Tours](./Tours/Readme.md) | 2 | 
 
 ## 🗺️ Comment consulter les productions ?
 
 Chaque page de défi présente, **équipe par équipe** :
 
 - 📄 les **dossiers et présentations** (PDF), visualisables directement sur GitHub ;
-- 🖱️ les **cartes et applications interactives** (HTML), accessibles en ligne via GitHub Pages ;
+- 🖱️ les **cartes et applications** (HTML), accessibles en ligne via GitHub Pages ;
 - 🛰️ les **données et projets** (QGIS, GeoPackage, scripts) quand ils sont disponibles.
 
 > 💡 Les liens relatifs fonctionnent à la fois sur GitHub et sur le site GitHub Pages du dépôt.
