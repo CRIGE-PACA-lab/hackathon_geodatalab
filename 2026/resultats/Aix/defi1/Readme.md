@@ -8,7 +8,7 @@
 
 ---
 
-## 🎓 Équipe 1 — Dossier méthodologique
+## 🎓 Équipe 1 
 
 | Production | Lien |
 |---|---|
@@ -17,14 +17,7 @@
 
 ---
 
-## 🎓 Équipe 2 — Site web interactif « Pin sylvestre 06 »
-
-Une véritable application web complète présentant :
-
-- les facteurs du dépérissement (comment et pourquoi) ;
-- les **zones vulnérables aujourd'hui et en 2050** (scénarios climatiques SSP 245 / SSP 585) ;
-- les volumes de bois touchés et menacés ;
-- un **outil d'aide à la décision par commune**.
+## 🎓 Équipe 2 
 
 Les cartes de risque (projection actuelle, deltas 2050) et le tableau d'aide à la décision sont intégrés dans le dossier `data/`.
 
@@ -34,13 +27,9 @@ Les cartes de risque (projection actuelle, deltas 2050) et le tableau d'aide à 
 | 📖 Documentation du projet | [README de l'équipe](./Equipe%202/README.md) |
 | 🗂️ Données (cartes, communes, CSV) | [dossier data](https://github.com/CRIGE-PACA-lab/hackathon_geodatalab/tree/main/2026/resultats/Aix/defi1/Equipe%202/data) |
 
-> ⚠️ Le dossier contient un fichier `.nojekyll` : si le site ne s'affiche pas sur GitHub Pages, téléchargez le dossier Equipe 2 depuis GitHub et ouvrez `index.html` en local (le site fonctionne hors ligne, seul le fond satellite nécessite internet).
-
-
-
 ---
 
-## 🎓 Équipe 3 — Analyse des sols
+## 🎓 Équipe 3
 
 | Production | Lien |
 |---|---|
