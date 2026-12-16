@@ -10,13 +10,11 @@ markdown: kramdown
 kramdown:
   syntax_highlighter_opts:
     disable: true
-
-# Front matter par défaut : le README racine du dépôt est stylé comme accueil
-defaults:
-  - scope:
-      path: "README.md"
-    values:
-      layout: "default"
+    
+ # Servir les README avec front matter comme index de leur dossier
+# (indispensable : sans cette option, les README stylés sont servis à /README.html)
+readme_index:
+  with_frontmatter: true
 
 # Dossiers/fichiers techniques inutiles pour le site
 exclude:
